@@ -18,8 +18,10 @@ function makeMd(esc) {
         out.push(`<table style="margin:10px 0"><tr>${cells[0].map((c) => `<th style="width:auto">${c}</th>`).join('')}</tr>${cells.slice(1).map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`);
         continue;
       }
-      if (/^\s*[-*] /.test(l)) { const b = []; while (i < L.length && /^\s*[-*] /.test(L[i])) b.push(inline(L[i++].replace(/^\s*[-*] /, ''))); i--; out.push(`<ul class="glist">${b.map((x) => `<li>${x}</li>`).join('')}</ul>`); continue; }
-      if (/^\s*\d+[.)] /.test(l)) { const b = []; while (i < L.length && /^\s*\d+[.)] /.test(L[i])) b.push(inline(L[i++].replace(/^\s*\d+[.)] /, ''))); i--; out.push(`<ol class="glist">${b.map((x) => `<li>${x}</li>`).join('')}</ol>`); continue; }
+      // 11/30: 항목 사이에 빈 줄이 있어도 한 목록으로 (전엔 항목마다 목록이 새로 열려 번호가 다 "1.")
+      const more = (re) => { if (re.test(L[i] || '')) return true; let k = i; while (k < L.length && !(L[k] || '').trim()) k++; if (k > i && re.test(L[k] || '')) { i = k; return true; } return false; };
+      if (/^\s*[-*] /.test(l)) { const b = []; while (i < L.length && more(/^\s*[-*] /)) b.push(inline(L[i++].replace(/^\s*[-*] /, ''))); i--; out.push(`<ul class="glist">${b.map((x) => `<li>${x}</li>`).join('')}</ul>`); continue; }
+      if (/^\s*\d+[.)] /.test(l)) { const b = []; while (i < L.length && more(/^\s*\d+[.)] /)) b.push(inline(L[i++].replace(/^\s*\d+[.)] /, ''))); i--; out.push(`<ol class="glist">${b.map((x) => `<li>${x}</li>`).join('')}</ol>`); continue; }
       const p = [l]; while (i + 1 < L.length && L[i + 1].trim() && !/^(#|>|\||\s*[-*] |\s*\d+[.)] )/.test(L[i + 1])) p.push(L[++i]);
       out.push(`<p>${inline(p.join(' '))}</p>`);
     }
