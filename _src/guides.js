@@ -40,7 +40,7 @@ module.exports = function guides({ fs, path, OUT, page, esc, ROOT }) {
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) || raw.replace(/\r/g, '').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     if (!m) continue;
     const meta = Object.fromEntries(m[1].split('\n').map((l) => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map((x) => [x[1], x[2].trim()]));
-    if (meta.draft === 'true') continue;
+    if (meta.draft === 'true' || meta.hidden === 'true') continue; // hidden = 사장님이 관리 화면에서 숨김 (11/30)
     const slug = f.replace(/\.md$/, '');
     const sources = (meta.sources || '').split(/\s*,\s*/).filter(Boolean);
     list.push({ slug, ...meta });

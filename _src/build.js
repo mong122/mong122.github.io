@@ -24,6 +24,7 @@ const WEEK = '일월화수목금토';
 const md = (ymd) => { const d = new Date(ymd + 'T00:00:00Z'); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${WEEK[d.getUTCDay()]})`; };
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const arr = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+const ADSENSE = 'ca-pub-3149573888463317'; // 💰 애드센스 (11/30 사장님 계정 mongnote.com 연결 — 모든 쪽 <head> + ads.txt · 검토 요청은 12/7)
 const slug = (s) => encodeURIComponent(String(s).replace(/\s+/g, '').replace(/[()（）]/g, '')).replace(/%/g, '');
 
 // ── 자료 ──
@@ -154,7 +155,7 @@ const STRIP = (up) => { const t = items.filter((x) => dleft(x.end) === 0).length
 const page = (title, body, { depth = 0, on = '', desc = '', noindex = false } = {}) => {
   const up = '../'.repeat(depth);
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | ${SITE}</title><meta name="description" content="${esc(desc || title)}"><meta name="naver-site-verification" content="df52554a05ebd239836020e9067fc5e6100e513e">${noindex ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="stylesheet" href="${up}site.css?v=${BUILD}"><link rel="icon" href="${up}favicon.svg" type="image/svg+xml"><meta property="og:site_name" content="${SITE}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc || title)}"><meta property="og:image" content="${SITE_URL}/og-mongnote.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head><body>
+<title>${esc(title)} | ${SITE}</title><meta name="description" content="${esc(desc || title)}"><meta name="naver-site-verification" content="df52554a05ebd239836020e9067fc5e6100e513e">${noindex ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="stylesheet" href="${up}site.css?v=${BUILD}"><link rel="icon" href="${up}favicon.svg" type="image/svg+xml"><meta property="og:site_name" content="${SITE}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc || title)}"><meta property="og:image" content="${SITE_URL}/og-mongnote.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="${up}index.html">mong<b>note</b></a>
 <nav><a href="${up}index.html" class="${on === 'home' ? 'on' : ''}">이번 주 마감</a><a href="${up}jobs.html" class="${on === 'jobs' ? 'on' : ''}">전체 공고</a><a href="${up}benefits.html" class="${on === 'benefits' ? 'on' : ''}">지원금 찾기</a><a href="${up}lh.html" class="${on === 'lh' ? 'on' : ''}">청약·임대</a>${fs.existsSync(path.join(DATA, 'pool-rates.json')) ? `<a href="${up}rates.html" class="${on === 'rates' ? 'on' : ''}">예적금 금리</a>` : ''}<a href="${up}guides.html" class="${on === 'guides' ? 'on' : ''}">제도 안내</a><a href="${up}orgs.html" class="${on === 'orgs' ? 'on' : ''}">기관 정보</a><a href="${up}calc.html" class="${on === 'calc' ? 'on' : ''}">계산기</a><a href="${up}saved.html" class="${on === 'saved' ? 'on' : ''}">찜한 공고 <b id="savedCnt"></b></a></nav></div></header>${STRIP(up)}
 <main class="wrap">${body}</main><script src="${up}site.js?v=${BUILD}"></script>
@@ -426,6 +427,8 @@ for (const rel of ['index.html', 'jobs.html', 'about.html', 'calc.html', 'severa
   if (!/name="robots" content="noindex/.test(h)) indexable.push(rel);
 }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((r) => `<url><loc>${BASE}/${r === 'index.html' ? '' : r}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.com, ${ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0
+`); // 애드센스 판매자 확인 (11/30)
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 console.log(`  검색에 보일 쪽 ${indexable.length} (sitemap) · 주소 ${BASE}`);

@@ -11,7 +11,7 @@ module.exports = function orgs({ fs, path, esc, ROOT }) {
     const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     if (!m) continue;
     const meta = Object.fromEntries(m[1].split('\n').map((l) => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map((x) => [x[1], x[2].trim()]));
-    if (meta.draft === 'true' || !meta.inst) continue;
+    if (meta.draft === 'true' || meta.hidden === 'true' || !meta.inst) continue; // hidden = 사장님이 관리 화면에서 숨김 (11/30)
     by[meta.inst] = { ...meta, sources: (meta.sources || '').split(/\s*,\s*/).filter(Boolean), html: md(m[2]) };
   }
   return by;
