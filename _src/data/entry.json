@@ -1743,5 +1743,70 @@
   "budget": 5206,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0101&reportFormRootNo=2060",
   "at": 1795848954057
+ },
+ "한국농촌경제연구원": {
+  "year": "2025년 결산",
+  "total": 4336,
+  "parts": [
+   "기본급 4,336만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4336,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0181&reportFormRootNo=2060",
+  "at": 1796084409796
+ },
+ "한국노인인력개발원": {
+  "year": "2025년 결산",
+  "total": 3630,
+  "parts": [
+   "기본급 2,824만",
+   "고정수당 756만",
+   "급여성 복리후생비 50만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3672,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0378&reportFormRootNo=2060",
+  "at": 1796084412415
+ },
+ "재단법인 장애인기업종합지원센터": {
+  "year": "2025년 결산",
+  "total": 3357,
+  "parts": [
+   "기본급 3,257만",
+   "급여성 복리후생비 100만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3570,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1017&reportFormRootNo=2060",
+  "at": 1796084414570
+ },
+ "한국상하수도협회": {
+  "year": "2025년 결산",
+  "total": 4416,
+  "parts": [
+   "기본급 3,380만",
+   "고정수당 792만",
+   "성과상여금 244만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4570,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0620&reportFormRootNo=2060",
+  "at": 1796084416904
+ },
+ "한국산업은행": {
+  "year": "2025년 결산",
+  "total": 5483,
+  "parts": [
+   "기본급 3,045만",
+   "고정수당 626만",
+   "실적수당 129만",
+   "급여성 복리후생비 60만",
+   "성과상여금 1,622만",
+   "기타 1만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 5675,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0210&reportFormRootNo=2060",
+  "at": 1796084419232
  }
 }
