@@ -1880,5 +1880,71 @@
   "budget": 5313,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0150&reportFormRootNo=2060",
   "at": 1796170841488
+ },
+ "한전원자력연료주식회사": {
+  "year": "2025년 결산",
+  "total": 4063,
+  "parts": [
+   "기본급 3,964만",
+   "고정수당 69만",
+   "급여성 복리후생비 30만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4063,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0236&reportFormRootNo=2060",
+  "at": 1796257171183
+ },
+ "한국형사·법무정책연구원": {
+  "year": "2025년 결산",
+  "total": 3817,
+  "parts": [
+   "기본급 3,767만",
+   "급여성 복리후생비 50만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3817,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0299&reportFormRootNo=2060",
+  "at": 1796257173261
+ },
+ "한국저작권위원회": {
+  "year": "2025년 결산",
+  "total": 3649,
+  "parts": [
+   "기본급 2,854만",
+   "고정수당 285만",
+   "실적수당 234만",
+   "급여성 복리후생비 110만",
+   "성과상여금 166만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4031,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0390&reportFormRootNo=2060",
+  "at": 1796257175912
+ },
+ "한국원자력안전재단": {
+  "year": "2025년 결산",
+  "total": 4211,
+  "parts": [
+   "기본급 3,763만",
+   "고정수당 48만",
+   "실적수당 216만",
+   "급여성 복리후생비 184만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4286,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0932&reportFormRootNo=2060",
+  "at": 1796257177877
+ },
+ "한국소방산업기술원": {
+  "year": "2025년 결산",
+  "total": 3959,
+  "parts": [
+   "기본급 2,964만",
+   "고정수당 996만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4098,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0217&reportFormRootNo=2060",
+  "at": 1796257180304
  }
 }
