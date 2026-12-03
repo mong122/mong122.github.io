@@ -195,7 +195,7 @@ fs.mkdirSync(path.join(OUT, 'job'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'org'), { recursive: true });
 BUILD = require('crypto').createHash('sha1').update(CSS + 'js3').digest('hex').slice(0, 8); // CSS·site.js 가 바뀔 때만 바뀜 (site.js 고치면 'js3' 숫자 올리기)
 fs.writeFileSync(path.join(OUT, 'site.css'), CSS);
-for (const f of ['favicon.svg', 'og.png', 'og-mongnote.png']) if (fs.existsSync(path.join(__dirname, 'assets', f))) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(OUT, f)); // 🖼 탭 아이콘 · 공유 미리보기 그림
+for (const f of ['favicon.svg', 'favicon.ico', 'og.png', 'og-mongnote.png']) if (fs.existsSync(path.join(__dirname, 'assets', f))) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(OUT, f)); // 🖼 탭 아이콘 · 공유 미리보기 그림
 // ⭐ 찜하기 (11/27 제미나이 2 "출퇴근길에 폰으로 훑고 나중에 지원") — 이 기기 localStorage 만, 서버·로그인 없음
 fs.writeFileSync(path.join(OUT, 'site.js'), `(()=>{const K='mongSaved';const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}};const put=v=>localStorage.setItem(K,JSON.stringify(v));
 const base=(document.querySelector('link[rel=stylesheet]').getAttribute('href')||'').replace(/site\.css.*$/,'');
@@ -416,10 +416,15 @@ fs.writeFileSync(path.join(OUT, 'about.html'), page('소개', `<h1>${SITE} 소�
 <p><b>문의</b></p>
 <p><a href="mailto:eleode122@gmail.com" style="text-decoration:underline">eleode122@gmail.com</a></p></div>`, { desc: `공공기관 채용과 정부 지원 정보를 한곳에서 볼 수 있도록 정리한 ${SITE} 소개` }));
 require('./calcs.js')({ fs, path, OUT, page }); // 🧮 퇴직금·실업급여·청약 가점 (11/28)
-fs.writeFileSync(path.join(OUT, '404.html'), page('없는 쪽', `<h1>찾는 쪽이 없어요</h1><p class="lead">마감이 지나 내려간 공고일 수 있어요.</p><p><a class="btn p" href="/index.html">이번 주 마감 공고 보기</a></p>`, { noindex: true }));
+fs.writeFileSync(path.join(OUT, '404.html'), page('없는 쪽', `<h1>찾는 쪽이 없어요</h1><p class="lead">마감이 지나 내려간 공고일 수 있어요.</p><p><a class="btn p" href="/">이번 주 마감 공고 보기</a></p>`, { noindex: true }));
 
 // 🔎 검색 엔진용 (sitemap = 검색에 보일 쪽만 · noindex 쪽은 뺌) · SITE_URL = 올릴 주소 (도메인 사면 바꿈)
 const BASE = (process.env.SITE_URL || 'https://mongnote.com').replace(/\/$/, '');
+// 🔗 진짜 주소 표시 (12/3 구글 "표준이 없는 중복 페이지" — 첫 화면이 / 와 /index.html 두 주소로 잡힘) = 모든 쪽 <head> 에 canonical
+{
+  const walk = (dir, pre = '') => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { if (f.isDirectory()) walk(path.join(dir, f.name), pre + f.name + '/'); else if (f.name.endsWith('.html') && f.name !== '404.html') { const fp = path.join(dir, f.name); const rel = pre + f.name; const url = `${BASE}/${rel === 'index.html' ? '' : rel.replace(/(^|\/)index\.html$/, '$1')}`; const h = fs.readFileSync(fp, 'utf8'); if (!h.includes('rel="canonical"')) fs.writeFileSync(fp, h.replace('</head>', `<link rel="canonical" href="${url}"></head>`)); } } };
+  walk(OUT);
+}
 const indexable = [];
 for (const rel of ['index.html', 'jobs.html', 'about.html', 'calc.html', 'severance.html', 'unemployment.html', 'cheongyak.html', 'pay-rank.html', 'orgs.html', 'benefits.html', 'guides.html', 'lh.html', 'rates.html', ...(fs.existsSync(path.join(OUT, 'guide')) ? fs.readdirSync(path.join(OUT, 'guide')).map((f) => 'guide/' + f) : []), ...fs.readdirSync(path.join(OUT, 'job')).map((f) => 'job/' + f), ...fs.readdirSync(path.join(OUT, 'org')).map((f) => 'org/' + f)]) {
   if (!fs.existsSync(path.join(OUT, rel))) continue;
