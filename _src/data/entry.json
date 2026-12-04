@@ -1070,7 +1070,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3515,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0447&reportFormRootNo=2060",
-  "at": 1795704195893
+  "at": 1796343587085
  },
  "인천항만공사": {
   "year": "2025년 결산",
@@ -1946,5 +1946,32 @@
   "budget": 4098,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0217&reportFormRootNo=2060",
   "at": 1796257180304
+ },
+ "한국철도공사": {
+  "year": "2025년 결산",
+  "total": 3917,
+  "parts": [
+   "기본급 2,775만",
+   "고정수당 720만",
+   "실적수당 342만",
+   "급여성 복리후생비 80만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4051,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0268&reportFormRootNo=2060",
+  "at": 1796343582489
+ },
+ "한국특허기술진흥원": {
+  "year": "2025년 결산",
+  "total": 3518,
+  "parts": [
+   "기본급 2,990만",
+   "고정수당 475만",
+   "성과상여금 53만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3518,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0858&reportFormRootNo=2060",
+  "at": 1796343584473
  }
 }
