@@ -194,8 +194,43 @@ async function applyhome() {
   return out.filter((x) => x.title && x.end && !seen.has(x.id) && seen.add(x.id));
 }
 
+// 💹 공모주 청약 일정 (12/5 회의 '오늘 마감 보드') — 전자공시 청약달력 이번 달·다음 달 (상장 전 회사 = '기타법인' 표시만) + 거래소 공모기업 목록(확정가·상장일·주관사)
+//   키 없음 · tools/ipo.js 와 같은 칸 · 숫자는 공시 그대로 (전망·추천 X)
+async function ipo() {
+  const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36' };
+  const txt = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const cal = {};
+  const now = new Date(Date.now() + 9 * 3600e3);
+  for (const k of [0, 1]) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + k, 1));
+    const y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+    const h = await (await fetch(`https://dart.fss.or.kr/dsac008/main.do?year=${y}&month=${m}`, { headers: UA })).text();
+    for (const li of h.split(/<li class="day/).slice(1)) {
+      const day = +((li.match(/<div class="date">(\d+)<\/div>/) || [])[1] || 0);
+      if (!day) continue;
+      const date = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      for (const a of li.matchAll(/rcpNo=(\d+)"[\s\S]*?title="([^"]*)"[^>]*>[^<]*<\/span>([^<\[]+)\[(시작|종료)\]/g)) {
+        const [, rcp, tag, nm, se] = a;
+        const name = nm.trim();
+        const r = (cal[name] = cal[name] || { name, tag, rcp, start: '', end: '' });
+        if (se === '시작' && (!r.start || date < r.start)) r.start = date;
+        if (se === '종료' && (!r.end || date > r.end)) r.end = date;
+      }
+    }
+  }
+  let kind = [];
+  try {
+    const h = await (await fetch('https://kind.krx.co.kr/listinvstg/pubofrprogcom.do?method=searchPubofrProgComSub&currentPageSize=100&pageIndex=1&orderMode=1&orderStat=D', { headers: { ...UA, Referer: 'https://kind.krx.co.kr/' } })).text();
+    kind = h.split(/<tr/).slice(1).map((tr) => { const td = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => txt(m[1])); return td.length >= 9 ? { name: td[0], price: td[5], listing: td[7], lead: td[8] } : null; }).filter(Boolean);
+  } catch (e) { console.log('  거래소 목록 못 받음 — 전자공시 일정만'); }
+  return Object.values(cal).filter((r) => r.tag === '기타법인' && r.start).map((r) => {
+    const k = kind.find((x) => x.name === r.name) || {};
+    return { id: 'ipo' + r.rcp, name: r.name, start: r.start, end: r.end || r.start, price: k.price && k.price !== '-' ? k.price : '', listing: k.listing || '', lead: k.lead || '', url: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${r.rcp}` };
+  });
+}
+
 (async () => {
-  const jobs = [['alio', alio, GOV], ['gojobs', gojobs, GOV], ['cleaneye', cleaneye, GOV], ['w24', w24, W24], ['gov24', gov24, GOV], ['lh', lh, GOV], ['applyhome', applyhome, GOV], ['rates', rates, FIN]];
+  const jobs = [['ipo', ipo, 'none'], ['alio', alio, GOV], ['gojobs', gojobs, GOV], ['cleaneye', cleaneye, GOV], ['w24', w24, W24], ['gov24', gov24, GOV], ['lh', lh, GOV], ['applyhome', applyhome, GOV], ['rates', rates, FIN]];
   let fail = 0;
   for (const [k, fn, key] of jobs) {
     if (!key) { console.log(`- ${k}: 키 없음 → 전에 받은 자료 그대로`); continue; }

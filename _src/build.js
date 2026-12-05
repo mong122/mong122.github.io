@@ -150,6 +150,15 @@ footer{margin:50px 0 30px;font-size:13px;color:var(--sub);border-top:1px solid v
 .crumb{font-size:13px;color:var(--sub);margin-top:20px}.crumb a{text-decoration:underline}
 .blogline{margin-bottom:8px}.blogline a{color:var(--accent);text-decoration:underline}
 @media(max-width:600px){.hero h1{font-size:24px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #d9d5cc}h1{font-size:22px}header.top .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 18px}nav a{font-size:14px;padding:5px 10px}th{width:34%}.hero{padding:22px 18px}.stat{min-width:0;flex:1 1 40%}}
+.board{background:var(--navy);color:#fff;border-radius:0 0 18px 18px;padding:18px 18px 16px;margin:0 -18px}.board .bd{font-size:13px;opacity:.8}.board .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}.board .big b{font-size:44px;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}.board .big span{font-size:17px;font-weight:700}.board .sm{font-size:13.5px;opacity:.85;margin-top:2px}
+.bchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px 0 4px}.bchips button{flex:none;font:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}.bchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bsec h2{margin:20px 0 8px;font-size:18px}.bsec h2 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}
+.brow{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}.brow:hover{border-color:var(--navy)}.brow .bb{flex:none;font-size:12px;font-weight:700;padding:3px 0;border-radius:6px;color:#fff;width:52px;text-align:center}.bb.r{background:var(--warn)}.bb.o{background:var(--week)}.bb.g{background:var(--ok)}.bb.n{background:var(--navy)}
+.brow .bt{display:flex;flex-direction:column;gap:2px;min-width:0}.brow .bt b{font-size:15px}.brow .bt span{font-size:14px;line-height:1.45;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.brow .bt em{font-style:normal;font-size:12.5px;color:var(--sub)}
+.bmore summary{cursor:pointer;list-style:none;text-align:center;font-size:14px;font-weight:700;color:var(--accent);padding:6px}.bmore summary::-webkit-details-marker{display:none}
+.bmine{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0 0;font-size:13.5px}.bmine>span{color:var(--sub);margin-right:2px}.bmine button{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}.bmine button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bnone{font-size:14px;color:var(--sub);padding:6px 2px}
+@media(max-width:600px){.board{margin:0 -18px;border-radius:0}}
 `;
 const STRIP = (up) => { const t = items.filter((x) => dleft(x.end) === 0).length, w = items.filter((x) => dleft(x.end) >= 0 && dleft(x.end) <= 7).length; return `<div class="strip"><div class="wrap">${t ? `오늘 마감 ${t}건 · ` : ""}7일 안 마감 <a href="${up}index.html#soon">${w}건</a></div></div>`; }; // 11/28 하루 디자인 — 주황 마감 띠
 const page = (title, body, { depth = 0, on = '', desc = '', noindex = false } = {}) => {
@@ -157,7 +166,7 @@ const page = (title, body, { depth = 0, on = '', desc = '', noindex = false } = 
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | ${SITE}</title><meta name="description" content="${esc(desc || title)}"><meta name="naver-site-verification" content="df52554a05ebd239836020e9067fc5e6100e513e">${noindex ? '<meta name="robots" content="noindex,follow">' : ''}<link rel="stylesheet" href="${up}site.css?v=${BUILD}"><link rel="icon" href="${up}favicon.svg" type="image/svg+xml"><meta property="og:site_name" content="${SITE}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc || title)}"><meta property="og:image" content="${SITE_URL}/og-mongnote.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="${up}index.html">mong<b>note</b></a>
-<nav><a href="${up}index.html" class="${on === 'home' ? 'on' : ''}">이번 주 마감</a><a href="${up}jobs.html" class="${on === 'jobs' ? 'on' : ''}">전체 공고</a><a href="${up}benefits.html" class="${on === 'benefits' ? 'on' : ''}">지원금 찾기</a><a href="${up}lh.html" class="${on === 'lh' ? 'on' : ''}">청약·임대</a>${fs.existsSync(path.join(DATA, 'pool-rates.json')) ? `<a href="${up}rates.html" class="${on === 'rates' ? 'on' : ''}">예적금 금리</a>` : ''}<a href="${up}guides.html" class="${on === 'guides' ? 'on' : ''}">제도 안내</a><a href="${up}orgs.html" class="${on === 'orgs' ? 'on' : ''}">기관 정보</a><a href="${up}calc.html" class="${on === 'calc' ? 'on' : ''}">계산기</a><a href="${up}saved.html" class="${on === 'saved' ? 'on' : ''}">찜한 공고 <b id="savedCnt"></b></a></nav></div></header>${STRIP(up)}
+<nav><a href="${up}index.html" class="${on === 'home' ? 'on' : ''}">오늘 마감</a><a href="${up}jobs.html" class="${on === 'jobs' ? 'on' : ''}">전체 공고</a><a href="${up}benefits.html" class="${on === 'benefits' ? 'on' : ''}">지원금 찾기</a><a href="${up}lh.html" class="${on === 'lh' ? 'on' : ''}">청약·임대</a>${fs.existsSync(path.join(DATA, 'pool-rates.json')) ? `<a href="${up}rates.html" class="${on === 'rates' ? 'on' : ''}">예적금 금리</a>` : ''}<a href="${up}guides.html" class="${on === 'guides' ? 'on' : ''}">제도 안내</a><a href="${up}orgs.html" class="${on === 'orgs' ? 'on' : ''}">기관 정보</a><a href="${up}calc.html" class="${on === 'calc' ? 'on' : ''}">계산기</a><a href="${up}saved.html" class="${on === 'saved' ? 'on' : ''}">찜한 공고 <b id="savedCnt"></b></a></nav></div></header>${STRIP(up)}
 <main class="wrap">${body}</main><script src="${up}site.js?v=${BUILD}"></script>
 <footer class="wrap"><div class="blogline">매일 새 공고 소식은 <a href="https://blog.naver.com/eleode123" rel="noopener" target="_blank">MONG 생활노트 블로그</a>에서도 받아 볼 수 있습니다.</div>공공 자료를 모아 정리했습니다. 지원·신청 전 원문을 확인해 주세요. · <a href="${up}about.html" style="text-decoration:underline">소개</a> · <a href="${up}privacy.html" style="text-decoration:underline">개인정보처리방침</a> · ${today} 기준</footer></body></html>`;
 };
@@ -216,8 +225,40 @@ const orgs = {};
 for (const x of items) (orgs[x.inst] = orgs[x.inst] || []).push(x);
 
 const regionsTop = Object.entries(items.reduce((m, x) => { for (const r of arr(x.region)) m[r] = (m[r] || 0) + 1; return m; }, {})).sort((p, q) => q[1] - p[1]).slice(0, 12);
+// ── 📋 오늘 마감 보드 (12/5 팀 회의 — 넷 다 1위, 회의록 docs/head/research/회의 12-05 사이트 종류/) ──
+//   "오늘 놓치면 끝나는 것" = 채용 + 청약·임대(LH·청약홈) + 공모주 청약을 날짜 하나로 · 새 자료 X (공모주만 fetch.js ipo 더함) · 숫자는 공고·공시 그대로
+const ld = (k) => (rd(`pool-${k}.json`) || {}).items || [];
+const RSH = { 경상남도: '경남', 경상북도: '경북', 전라남도: '전남', 전라북도: '전북', 전북특별자치도: '전북', 충청남도: '충남', 충청북도: '충북', 경기도: '경기', 강원도: '강원', 강원특별자치도: '강원', 제주특별자치도: '제주', 세종특별자치시: '세종' };
+const rshort = (r) => String(r || '').split(/\s+/)[0].replace(/^(.+)$/, (w) => RSH[w] || w.replace(/특별자치시|특별자치도|특별시|광역시/g, ''));
+const B = [
+  ...items.filter((x) => !isDoctor(x)).map((x) => ({ k: '채용', id: x.id, title: x.inst, sub: titleShort(x), tags: [kindOf(x), x.n ? `${x.n}명` : '', regionShort(x)].filter(Boolean).join(' · '), end: x.end, start: x.start || '', r: arr(x.region).map(rshort), href: `job/${x.id}.html`, w: (/정규직/.test(kindOf(x)) ? 3 : 0) + (x.n >= 5 ? 1 : 0) + (x.src === 'alio' ? 1 : 0) })),
+  ...[...ld('lh').map((x) => ({ ...x, src: 'LH' })), ...ld('applyhome').map((x) => ({ ...x, src: '청약홈', start: x.notice || x.start }))].filter((x) => x.end && /^\d{4}-\d\d-\d\d$/.test(x.end) && dleft(x.end) >= 0).map((x) => ({ k: '청약·임대', id: x.id, title: x.src === 'LH' ? `LH · ${rshort(x.region)}` : `청약홈 · ${rshort(x.region)}`, sub: x.title, tags: [x.type || x.upp || x.kind, x.n ? `${x.n}세대` : ''].filter(Boolean).join(' · '), end: x.end, start: x.start || '', r: [rshort(x.region)], href: x.url, ext: 1, w: 2 })),
+  ...ld('ipo').filter((x) => x.end && dleft(x.end) >= 0).map((x) => ({ k: '공모주', id: x.id, title: x.name, sub: `일반 청약 ${md(x.start)} ~ ${md(x.end)}`, tags: [x.price ? `확정 공모가 ${x.price}원` : '', x.lead, x.listing ? `상장 ${x.listing.slice(5).replace('-', '/')}` : ''].filter(Boolean).join(' · ') || '전자공시 청약 달력', end: x.end, start: x.start, r: [], href: x.url, ext: 1, w: 2 })),
+];
+const bsort = (l) => l.sort((a, b) => a.end.localeCompare(b.end) || b.w - a.w);
+const bAt = (d) => bsort(B.filter((x) => dleft(x.end) === d));
+const bD0 = bAt(0), bD1 = bAt(1), bD3 = B.filter((x) => dleft(x.end) <= 2);
+const bOpen = B.filter((x) => x.start && dleft(x.start) >= -1 && dleft(x.start) <= 0 && x.k !== '공모주').sort((a, b) => b.w - a.w || a.end.localeCompare(b.end));
+const bIpo = bsort(B.filter((x) => x.k === '공모주' && dleft(x.start) <= 7));
+const bRow = (x, t, c) => `<a class="brow" data-k="${x.k}" data-r="${esc(x.r.join(' '))}" href="${esc(x.href)}"${x.ext ? ' target="_blank" rel="noopener"' : ''}><span class="bb ${c}">${t}</span><span class="bt"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span><em>${esc(x.k)}${x.tags ? ' · ' + esc(x.tags) : ''}</em></span></a>`;
+const bList = (l, t, c, first = 6) => (l.length ? l.slice(0, first).map((x) => bRow(x, typeof t === 'function' ? t(x) : t, c)).join('') + (l.length > first ? `<details class="bmore"><summary>${l.length - first}건 더 보기</summary>${l.slice(first).map((x) => bRow(x, typeof t === 'function' ? t(x) : t, c)).join('')}</details>` : '') : '');
+const hourNow = new Date(Date.now() + 9 * 3600e3).getUTCHours();
+const bRegions = Object.entries(B.reduce((m, x) => { for (const r of x.r) if (r) m[r] = (m[r] || 0) + 1; return m; }, {})).sort((p, q) => q[1] - p[1]).slice(0, 10).map(([r]) => r);
+const BOARD = `<section class="board"><div class="bd">${md(today)} ${hourNow}시 기준 · 공식 공고·공시 날짜 그대로</div>
+<div class="big"><b>${bD0.length}건</b><span>${bD0.length ? '오늘 놓치면 끝나는 것' : '오늘 마감은 없어요'}</span></div><div class="sm">내일 마감 ${bD1.length}건 · 3일 안 ${bD3.length}건 · 새로 열린 것 ${bOpen.length}건</div></section>
+<div class="bchips" id="bk"><button class="on" data-k="">전체</button>${['채용', '청약·임대', '공모주'].map((k) => `<button data-k="${k}">${k} <small>${B.filter((x) => x.k === k && dleft(x.end) <= 7).length}</small></button>`).join('')}</div>
+<div class="bmine" id="bm"><span>내 지역만</span>${bRegions.map((r) => `<button data-r="${esc(r)}">${esc(r)}</button>`).join('')}<span style="font-size:12px">(이 휴대폰에만 저장)</span></div>
+<div class="bsec" id="board">
+<h2>오늘 마감 <small>${md(today)}</small></h2>${bList(bD0, '오늘', 'r') || '<p class="bnone">오늘 닫히는 공고는 없어요. 내일 마감부터 보세요.</p>'}
+<h2>새로 열렸어요 <small>어제·오늘 접수 시작</small></h2>${bList(bOpen, (x) => `~${x.end.slice(5).replace('-', '/').replace(/^0/, '')}`, 'g', 5) || '<p class="bnone">새로 열린 공고가 없어요.</p>'}
+<h2>내일 마감 <small>${md(B.length ? new Date(Date.parse(today) + 864e5).toISOString().slice(0, 10) : today)}</small></h2>${bList(bD1, '내일', 'o', 5) || '<p class="bnone">내일 닫히는 공고는 없어요.</p>'}
+${bIpo.length ? `<h2>이번 주 공모주 청약 <small>전자공시 청약 달력</small></h2>${bList(bIpo, (x) => (dleft(x.start) > 0 ? `D-${dleft(x.start)}` : dleft(x.end) === 0 ? '오늘 끝' : '청약 중'), 'n', 5)}<p class="note">공모주는 일정만 모았어요. 투자 권유가 아니에요 — 증권신고서·투자설명서를 꼭 확인하세요.</p>` : ''}
+</div>
+<script>(()=>{const K='mongRegion';let k='',r=(()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}})();const go=()=>{document.querySelectorAll('#board .brow').forEach(a=>{const okK=!k||a.dataset.k===k;const rr=a.dataset.r;const okR=!r.length||!rr||r.some(x=>rr.split(' ').includes(x));a.hidden=!(okK&&okR)});document.querySelectorAll('#bk button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));document.querySelectorAll('#bm button').forEach(b=>b.classList.toggle('on',r.includes(b.dataset.r)))};bk.onclick=e=>{const b=e.target.closest('button');if(!b)return;k=b.dataset.k;go()};bm.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.r;r=r.includes(v)?r.filter(x=>x!==v):[...r,v];localStorage.setItem(K,JSON.stringify(r));go()};go()})();</script>`;
+console.log(`  📋 오늘 마감 보드: 오늘 ${bD0.length} · 내일 ${bD1.length} · 새로 ${bOpen.length} · 공모주 ${bIpo.length}`);
 // 첫 화면
-fs.writeFileSync(path.join(OUT, 'index.html'), page('공공기관 채용 이번 주 마감', `
+fs.writeFileSync(path.join(OUT, 'index.html'), page('오늘 마감 — 채용·청약·공모주', `
+${BOARD}
 <section class="hero"><div class="k">공고 · 지원금 · 주거 · 제도</div><h1>필요한 공공정보를<br>한곳에서</h1><p>공공기관·공무원·공무직 공고를 마감 순으로 모았어요.</p>
 <form class="herosearch" action="jobs.html"><input name="q" placeholder="기관 이름이나 직무로 찾기"><button>찾기</button></form>
 <div class="qchips"><a href="jobs.html?r=%EC%84%9C%EC%9A%B8">서울</a><a href="jobs.html?r=%EA%B2%BD%EA%B8%B0">경기</a><a href="jobs.html?k=%EC%A0%95%EA%B7%9C%EC%A7%81">정규직</a><a href="jobs.html?k=%EB%AC%B4%EA%B8%B0%EA%B3%84%EC%95%BD%EC%A7%81">무기계약직</a><a href="benefits.html">지원금</a><a href="lh.html">청약·임대</a></div>
@@ -227,7 +268,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), page('공공기관 채용 이번 
 <h2 id="soon">마감 임박 (3일 안)</h2><div class="grid">${uniqOrg(byEnd.filter((x) => dleft(x.end) <= 3 && !isDoctor(x))).slice(0, 12).map((x) => card(x)).join('')}</div>
 <h2>정규직 신입 모음</h2><p class="lead">신입만 뽑는 정규직 자리예요.</p><div class="grid">${uniqOrg(pf).slice(0, 12).map((x) => card(x)).join('')}</div>
 <h2>어제·오늘 새로 올라온 공고</h2><div class="grid">${uniqOrg(fresh.filter((x) => !isDoctor(x))).slice(0, 12).map((x) => card(x)).join('')}</div>
-<p style="margin-top:22px"><a class="btn p" href="jobs.html">전체 공고 ${items.length}건 보기</a></p>`, { on: 'home', desc: `공공기관 채용 이번 주 마감 공고 ${week.length}건, 정규직 신입 ${pf.length}건을 마감 순으로 정리했어요.` }));
+<p style="margin-top:22px"><a class="btn p" href="jobs.html">전체 공고 ${items.length}건 보기</a></p>`, { on: 'home', desc: `오늘 마감 ${bD0.length}건 · 내일 마감 ${bD1.length}건 — 채용·청약·공모주 마감을 한 화면에. 공공기관 채용 이번 주 마감 공고 ${week.length}건, 정규직 신입 ${pf.length}건을 마감 순으로 정리했어요.` }));
 
 // 전체 목록 (거르기는 화면 안에서)
 const regions = [...new Set(items.flatMap((x) => arr(x.region)))].sort();
