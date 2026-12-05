@@ -457,6 +457,7 @@ fs.writeFileSync(path.join(OUT, 'about.html'), page('소개', `<h1>${SITE} 소�
 <p><b>문의</b></p>
 <p><a href="mailto:eleode122@gmail.com" style="text-decoration:underline">eleode122@gmail.com</a></p></div>`, { desc: `공공기관 채용과 정부 지원 정보를 한곳에서 볼 수 있도록 정리한 ${SITE} 소개` }));
 require('./calcs.js')({ fs, path, OUT, page }); // 🧮 퇴직금·실업급여·청약 가점 (11/28)
+require('./tools-page.js')({ fs, path, OUT, page, esc }); // 🎁 블로그 도우미 무료판 받기·설명서 /free/ + Fanout Editor 소개 /fanout/ (12/5)
 fs.writeFileSync(path.join(OUT, '404.html'), page('없는 쪽', `<h1>찾는 쪽이 없어요</h1><p class="lead">마감이 지나 내려간 공고일 수 있어요.</p><p><a class="btn p" href="/">이번 주 마감 공고 보기</a></p>`, { noindex: true }));
 
 // 🔎 검색 엔진용 (sitemap = 검색에 보일 쪽만 · noindex 쪽은 뺌) · SITE_URL = 올릴 주소 (도메인 사면 바꿈)
@@ -467,7 +468,7 @@ const BASE = (process.env.SITE_URL || 'https://mongnote.com').replace(/\/$/, '')
   walk(OUT);
 }
 const indexable = [];
-for (const rel of ['index.html', 'jobs.html', 'about.html', 'calc.html', 'severance.html', 'unemployment.html', 'cheongyak.html', 'pay-rank.html', 'orgs.html', 'benefits.html', 'guides.html', 'lh.html', 'rates.html', ...(fs.existsSync(path.join(OUT, 'guide')) ? fs.readdirSync(path.join(OUT, 'guide')).map((f) => 'guide/' + f) : []), ...fs.readdirSync(path.join(OUT, 'job')).map((f) => 'job/' + f), ...fs.readdirSync(path.join(OUT, 'org')).map((f) => 'org/' + f)]) {
+for (const rel of ['index.html', 'jobs.html', 'about.html', 'free/index.html', 'fanout/index.html', 'calc.html', 'severance.html', 'unemployment.html', 'cheongyak.html', 'pay-rank.html', 'orgs.html', 'benefits.html', 'guides.html', 'lh.html', 'rates.html', ...(fs.existsSync(path.join(OUT, 'guide')) ? fs.readdirSync(path.join(OUT, 'guide')).map((f) => 'guide/' + f) : []), ...fs.readdirSync(path.join(OUT, 'job')).map((f) => 'job/' + f), ...fs.readdirSync(path.join(OUT, 'org')).map((f) => 'org/' + f)]) {
   if (!fs.existsSync(path.join(OUT, rel))) continue;
   const h = fs.readFileSync(path.join(OUT, rel), 'utf8');
   if (!/name="robots" content="noindex/.test(h)) indexable.push(rel);
