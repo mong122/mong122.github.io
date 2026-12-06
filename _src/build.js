@@ -93,7 +93,7 @@ const NOTES = {}; // 11/27 사장님 "쓸모없어 빼버려" — 핵심 3줄 �
 const CSS = `
 :root{--ink:#172B4D;--sub:#5d6675;--line:#e4e1da;--bg:#fbfaf7;--card:#fff;--accent:#0E8A85;--accent-soft:#e6f5f4;--navy:#172B4D;--mint:#16A6A1;--gold:#F2B84B;--week:#FF7A1A;--warn:#E5372A;--ok:#0f7b4b}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
+a{color:inherit;text-decoration:none}main a{overflow-wrap:anywhere}
 .wrap{max-width:960px;margin:0 auto;padding:0 18px}
 header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}.strip{background:var(--week);color:#fff;font-size:13.5px;font-weight:600}.strip .wrap{padding-top:7px;padding-bottom:7px}.strip a{color:#fff;text-decoration:underline}
 header.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
