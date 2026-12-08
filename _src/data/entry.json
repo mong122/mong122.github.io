@@ -1636,7 +1636,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4049,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0862&reportFormRootNo=2060",
-  "at": 1795704270000
+  "at": 1796689193425
  },
  "대외경제정책연구원": {
   "year": "2025년 결산",
@@ -2044,5 +2044,18 @@
   "budget": 6022,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0127&reportFormRootNo=2060",
   "at": 1796430007339
+ },
+ "공간정보품질관리원": {
+  "year": "2025년 결산",
+  "total": 3049,
+  "parts": [
+   "기본급 2,472만",
+   "고정수당 372만",
+   "급여성 복리후생비 205만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3078,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1327&reportFormRootNo=2060",
+  "at": 1796689196311
  }
 }
