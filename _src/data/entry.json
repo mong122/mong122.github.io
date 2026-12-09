@@ -1233,7 +1233,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3590,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0298&reportFormRootNo=2060",
-  "at": 1795704216497
+  "at": 1796775624064
  },
  "(재)우체국금융개발원": {
   "year": "2025년 결산",
@@ -1302,7 +1302,7 @@
   "budgetYear": "2026년 예산",
   "budget": 5156,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0082&reportFormRootNo=2060",
-  "at": 1795704227159
+  "at": 1796775621724
  },
  "국토연구원": {
   "year": "2025년 결산",
@@ -1397,7 +1397,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4664,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0189&reportFormRootNo=2060",
-  "at": 1795704240050
+  "at": 1796775610433
  },
  "한국관세정보원": {
   "year": "2025년 결산",
@@ -1622,7 +1622,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4131,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0005&reportFormRootNo=2060",
-  "at": 1795704267924
+  "at": 1796775608287
  },
  "한국의약품안전관리원": {
   "year": "2025년 결산",
@@ -2057,5 +2057,49 @@
   "budget": 3078,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1327&reportFormRootNo=2060",
   "at": 1796689196311
+ },
+ "한국법제연구원": {
+  "year": "2025년 결산",
+  "total": 3857,
+  "parts": [
+   "기본급 2,708만",
+   "급여성 복리후생비 10만",
+   "성과상여금 1,139만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3810,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0198&reportFormRootNo=2060",
+  "at": 1796775612376
+ },
+ "정보통신산업진흥원": {
+  "year": "2025년 결산",
+  "total": 3956,
+  "parts": [
+   "기본급 3,745만",
+   "실적수당 111만",
+   "급여성 복리후생비 100만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4091,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0394&reportFormRootNo=2060",
+  "at": 1796775614579
+ },
+ "대한석탄공사": {
+  "none": true,
+  "why": "공시 표 없음",
+  "at": 1796775619469
+ },
+ "한국무역보험공사": {
+  "year": "2025년 결산",
+  "total": 4669,
+  "parts": [
+   "기본급 3,302만",
+   "고정수당 1,133만",
+   "성과상여금 234만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4717,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0222&reportFormRootNo=2060",
+  "at": 1796775625964
  }
 }
