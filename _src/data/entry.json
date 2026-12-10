@@ -1246,7 +1246,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3581,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0352&reportFormRootNo=2060",
-  "at": 1795704218774
+  "at": 1796900940876
  },
  "한국사회복지협의회": {
   "year": "2025년 결산",
@@ -2184,5 +2184,19 @@
   "budget": 4331,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0006&reportFormRootNo=2060",
   "at": 1796862018690
+ },
+ "태권도진흥재단": {
+  "year": "2025년 결산",
+  "total": 3728,
+  "parts": [
+   "기본급 2,700만",
+   "고정수당 698만",
+   "급여성 복리후생비 105만",
+   "성과상여금 225만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3827,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0409&reportFormRootNo=2060",
+  "at": 1796900943801
  }
 }
