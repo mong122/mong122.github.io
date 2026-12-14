@@ -1383,7 +1383,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3455,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0152&reportFormRootNo=2060",
-  "at": 1796602795418
+  "at": 1797236817804
  },
  "한국문화관광연구원": {
   "year": "2025년 결산",
@@ -2198,5 +2198,97 @@
   "budget": 3827,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0409&reportFormRootNo=2060",
   "at": 1796900943801
+ },
+ "(재)우체국시설관리단": {
+  "year": "2025년 결산",
+  "total": 3780,
+  "parts": [
+   "기본급 3,413만",
+   "실적수당 327만",
+   "급여성 복리후생비 40만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3911,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0368&reportFormRootNo=2060",
+  "at": 1797236797107
+ },
+ "한국가스공사": {
+  "year": "2025년 결산",
+  "total": 5085,
+  "parts": [
+   "기본급 3,454만",
+   "고정수당 1,100만",
+   "실적수당 530만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 5263,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0147&reportFormRootNo=2060",
+  "at": 1797236800066
+ },
+ "한국관광공사": {
+  "year": "2025년 결산",
+  "total": 3780,
+  "parts": [
+   "기본급 3,672만",
+   "고정수당 108만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3890,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0165&reportFormRootNo=2060",
+  "at": 1797236803131
+ },
+ "선박해양플랜트연구소": {
+  "year": "2025년 결산",
+  "total": 4366,
+  "parts": [
+   "기본급 4,137만",
+   "고정수당 159만",
+   "급여성 복리후생비 70만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4366,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0905&reportFormRootNo=2060",
+  "at": 1797236806206
+ },
+ "국립대구과학관": {
+  "year": "2025년 결산",
+  "total": 4512,
+  "parts": [
+   "기본급 3,731만",
+   "실적수당 107만",
+   "급여성 복리후생비 115만",
+   "성과상여금 560만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4512,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0924&reportFormRootNo=2060",
+  "at": 1797236808947
+ },
+ "한국조폐공사": {
+  "year": "2025년 결산",
+  "total": 4085,
+  "parts": [
+   "기본급 2,957만",
+   "고정수당 533만",
+   "실적수당 97만",
+   "급여성 복리후생비 5만",
+   "성과상여금 493만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4198,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0257&reportFormRootNo=2060",
+  "at": 1797236811867
+ },
+ "재단법인 한국장기조직기증원": {
+  "year": "2025년 결산",
+  "total": 3255,
+  "parts": [
+   "기본급 3,240만",
+   "고정수당 15만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3255,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1103&reportFormRootNo=2060",
+  "at": 1797236814773
  }
 }
