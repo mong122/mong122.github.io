@@ -938,7 +938,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4659,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0879&reportFormRootNo=2060",
-  "at": 1796340794967
+  "at": 1797294106715
  },
  "한국환경공단": {
   "year": "2025년 결산",
@@ -1055,7 +1055,7 @@
   "budgetYear": "2026년 예산",
   "budget": 5094,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0151&reportFormRootNo=2060",
-  "at": 1795704194365
+  "at": 1797294103962
  },
  "한국청소년활동진흥원": {
   "year": "2025년 결산",
@@ -1168,7 +1168,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3876,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0202&reportFormRootNo=2060",
-  "at": 1795704208468
+  "at": 1797294109553
  },
  "부산항만공사": {
   "year": "2025년 결산",
@@ -1636,7 +1636,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4049,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0862&reportFormRootNo=2060",
-  "at": 1796689193425
+  "at": 1797294112068
  },
  "대외경제정책연구원": {
   "year": "2025년 결산",
@@ -2056,7 +2056,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3078,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1327&reportFormRootNo=2060",
-  "at": 1796689196311
+  "at": 1797294114169
  },
  "한국법제연구원": {
   "year": "2025년 결산",
@@ -2290,5 +2290,18 @@
   "budget": 3255,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1103&reportFormRootNo=2060",
   "at": 1797236814773
+ },
+ "한국임업진흥원": {
+  "year": "2025년 결산",
+  "total": 3277,
+  "parts": [
+   "기본급 3,000만",
+   "고정수당 192만",
+   "급여성 복리후생비 85만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3277,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0857&reportFormRootNo=2060",
+  "at": 1797294100077
  }
 }
