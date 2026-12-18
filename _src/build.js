@@ -61,6 +61,14 @@ const pcUrl = (id) => (/^\d+$/.test(String(id)) ? `https://job.alio.go.kr/recrui
 const SRC_NAME = { alio: '잡알리오', gojobs: '나라일터', cleaneye: '클린아이', w24: '고용24' };
 const origOf = (x) => (x.src === 'alio' ? pcUrl(x.id) : x.url || '');
 const titleClean = (t) => String(t).replace(/^\s*\[[^\]]*\]\s*/, '').trim();
+// 🚫 12/18 애드센스 거절 (가치가 별로 없는 콘텐츠) → 공고·기관 쪽은 우리 손이 간 것만 만듦 (공공 자료를 옮긴 기계 쪽 약 6,190개 뺌)
+//   공고 쪽 = MONG 글이 있는 공고만 · 그 밖의 공고는 목록·보드에서 원문으로 바로 감 · 기관 쪽 = 소개 글이나 MONG 글이 있는 기관만
+const jobHas = (x) => !!(blog[x.id] && blog[x.id].url);
+const ORGW = require('./orgs.js')({ fs, path, esc, ROOT: __dirname });
+const orgPast = new Set((st.deskJobs || []).filter((j) => j.hireItem && j.hireItem.inst && j.published && j.published.url).map((j) => j.hireItem.inst));
+const orgHas = (inst) => !!(ORGW[inst] || orgPast.has(inst));
+const ext = ' rel="nofollow noreferrer" target="_blank"';
+const jobA = (x, up = '') => (jobHas(x) ? `href="${up}job/${x.id}.html"` : `href="${esc(origOf(x))}"${ext}`);
 
 
 // 📝 MONG 글에서 우리가 만든 짜임만 (요약 상자 · 표 · 자주 묻는 질문) — 원문 복사가 아닌 "손이 간 내용" (11/26 하루 애드센스 조사)
@@ -188,11 +196,11 @@ const card = (x, up = '') => {
     x.se ? `<span class="c ${x.src === 'alio' ? 'c-se' : ''}">${esc(x.se)}</span>` : '',
     regionShort(x) ? `<span class="c c-rg">${esc(regionShort(x))}</span>` : '',
     x.n >= 10 ? `<span class="c c-big">${x.n}명 채용</span>` : x.n ? `<span class="c">${x.n}명</span>` : '',
-    many > 1 ? `<a class="c c-more" href="${up}org/${slug(x.inst)}.html">이 기관 공고 ${many}건 ›</a>` : '',
+    many > 1 ? `<a class="c c-more" href="${orgHas(x.inst) ? `${up}org/${slug(x.inst)}.html` : `${up}jobs.html?q=${encodeURIComponent(x.inst)}`}">이 기관 공고 ${many}건 ›</a>` : '',
   ].join('');
-  return `<div class="card" data-end="${x.end}" data-start="${x.start || ''}"><button class="star mini" type="button" data-id="${x.id}" data-t="${esc(titleShort(x))}" data-o="${esc(x.inst)}" data-end="${x.end}" aria-label="찜하기">☆</button><a class="org-name" href="${up}job/${x.id}.html">${esc(x.inst)}</a><div class="sub">${esc(titleShort(x))}</div><div class="chips">${chips}</div>
+  return `<div class="card" data-end="${x.end}" data-start="${x.start || ''}"><button class="star mini" type="button" data-id="${x.id}" data-t="${esc(titleShort(x))}" data-o="${esc(x.inst)}" data-end="${x.end}" data-u="${jobHas(x) ? `job/${x.id}.html` : esc(origOf(x))}" aria-label="찜하기">☆</button><a class="org-name" ${jobA(x, up)}>${esc(x.inst)}</a><div class="sub">${esc(titleShort(x))}</div><div class="chips">${chips}</div>
 <div class="when"><span>${dot(x.start)} ~ ${dot(x.end)}</span><b class="dday ${d <= 3 ? 'soon' : d <= 7 ? 'week' : ''}">${ddTxt(d)}</b></div>
-<div class="foot"><span class="${e ? 'pay' : before ? 'soon2' : 'open'}">${e ? `신입 초임 약 ${man(e.total)}` : before ? `${md(x.start)} 접수 시작` : '접수 중'}</span><span class="go">자세히 보기 →</span></div></div>`;
+<div class="foot"><span class="${e ? 'pay' : before ? 'soon2' : 'open'}">${e ? `신입 초임 약 ${man(e.total)}` : before ? `${md(x.start)} 접수 시작` : '접수 중'}</span><span class="go">${jobHas(x) ? '자세히 보기 →' : '원문 공고 보기 →'}</span></div></div>`;
 };
 
 // ── 쪽 만들기 ──
@@ -202,7 +210,7 @@ const archive = ARCH_PREV ? (() => { try { return JSON.parse(fs.readFileSync(ARC
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'job'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'org'), { recursive: true });
-BUILD = require('crypto').createHash('sha1').update(CSS + 'js3').digest('hex').slice(0, 8); // CSS·site.js 가 바뀔 때만 바뀜 (site.js 고치면 'js3' 숫자 올리기)
+BUILD = require('crypto').createHash('sha1').update(CSS + 'js4').digest('hex').slice(0, 8); // CSS·site.js 가 바뀔 때만 바뀜 (site.js 고치면 'js3' 숫자 올리기)
 fs.writeFileSync(path.join(OUT, 'site.css'), CSS);
 for (const f of ['favicon.svg', 'favicon.ico', 'og.png', 'og-mongnote.png']) if (fs.existsSync(path.join(__dirname, 'assets', f))) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(OUT, f)); // 🖼 탭 아이콘 · 공유 미리보기 그림
 // ⭐ 찜하기 (11/27 제미나이 2 "출퇴근길에 폰으로 훑고 나중에 지원") — 이 기기 localStorage 만, 서버·로그인 없음
@@ -210,8 +218,8 @@ fs.writeFileSync(path.join(OUT, 'site.js'), `(()=>{const K='mongSaved';const get
 const base=(document.querySelector('link[rel=stylesheet]').getAttribute('href')||'').replace(/site\.css.*$/,'');
 const dl=e=>{const d=Math.round((Date.parse(e+'T00:00:00+09:00')-Date.now())/864e5+0.5);return d<0?'마감':d===0?'오늘 마감':'D-'+d};
 function paint(){const s=get();document.querySelectorAll('.star').forEach(b=>{const on=!!s[b.dataset.id];b.classList.toggle('on',on);b.textContent=b.classList.contains('mini')?(on?'★':'☆'):(on?'★ 찜함':'☆ 찜하기')});const c=document.getElementById('savedCnt');if(c){const n=Object.keys(s).length;c.textContent=n?n:''}
-const box=document.getElementById('savedList');if(box){const v=Object.entries(s).sort((a,b)=>a[1].end.localeCompare(b[1].end));box.innerHTML=v.length?v.map(([id,x])=>'<a class="card" style="margin:10px 0" href="'+base+'job/'+id+'.html"><span class="org-name">'+x.o+'</span><span class="sub">'+x.t+'</span><span class="when"><span>'+x.end.replace(/-/g,'.')+' 마감</span><b>'+dl(x.end)+'</b></span></a>').join(''):'<p class="note">찜한 공고가 없어요.</p>'}}
-document.addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;e.preventDefault();e.stopPropagation();const s=get();if(s[b.dataset.id])delete s[b.dataset.id];else s[b.dataset.id]={t:b.dataset.t,o:b.dataset.o,end:b.dataset.end,at:Date.now()};put(s);paint()},true);paint();
+const box=document.getElementById('savedList');if(box){const v=Object.entries(s).sort((a,b)=>a[1].end.localeCompare(b[1].end));box.innerHTML=v.length?v.map(([id,x])=>'<a class="card" style="margin:10px 0" href="'+(/^https?:/.test(x.u||'')?x.u+'" target="_blank" rel="nofollow noreferrer':base+(x.u||'job/'+id+'.html'))+'"><span class="org-name">'+x.o+'</span><span class="sub">'+x.t+'</span><span class="when"><span>'+x.end.replace(/-/g,'.')+' 마감</span><b>'+dl(x.end)+'</b></span></a>').join(''):'<p class="note">찜한 공고가 없어요.</p>'}}
+document.addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;e.preventDefault();e.stopPropagation();const s=get();if(s[b.dataset.id])delete s[b.dataset.id];else s[b.dataset.id]={t:b.dataset.t,o:b.dataset.o,end:b.dataset.end,u:b.dataset.u||'',at:Date.now()};put(s);paint()},true);paint();
 const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10),dd=e=>Math.round((Date.parse(e)-Date.parse(today))/864e5);document.querySelectorAll('.card[data-end]').forEach(c=>{const d=dd(c.dataset.end);if(d<0){c.hidden=true;return}const b=c.querySelector('.dday');if(b&&d<=400){b.textContent=d===0?'오늘 마감':'D-'+d;b.classList.toggle('soon',d<=3);b.classList.toggle('week',d>3&&d<=7)}const st=c.dataset.start;const o=c.querySelector('.foot .open, .foot .soon2');if(o&&st){if(dd(st)>0){o.className='soon2';o.textContent=(+st.slice(5,7))+'월 '+(+st.slice(8,10))+'일 접수 시작'}else if(o.classList.contains('soon2')){o.className='open';o.textContent='접수 중'}}});})();`);
 
 const byEnd = [...items].sort((a, b) => a.end.localeCompare(b.end));
@@ -231,7 +239,7 @@ const ld = (k) => (rd(`pool-${k}.json`) || {}).items || [];
 const RSH = { 경상남도: '경남', 경상북도: '경북', 전라남도: '전남', 전라북도: '전북', 전북특별자치도: '전북', 충청남도: '충남', 충청북도: '충북', 경기도: '경기', 강원도: '강원', 강원특별자치도: '강원', 제주특별자치도: '제주', 세종특별자치시: '세종' };
 const rshort = (r) => String(r || '').split(/\s+/)[0].replace(/^(.+)$/, (w) => RSH[w] || w.replace(/특별자치시|특별자치도|특별시|광역시/g, ''));
 const B = [
-  ...items.filter((x) => !isDoctor(x)).map((x) => ({ k: '채용', id: x.id, title: x.inst, sub: titleShort(x), tags: [kindOf(x), x.n ? `${x.n}명` : '', regionShort(x)].filter(Boolean).join(' · '), end: x.end, start: x.start || '', r: arr(x.region).map(rshort), href: `job/${x.id}.html`, w: (/정규직/.test(kindOf(x)) ? 3 : 0) + (x.n >= 5 ? 1 : 0) + (x.src === 'alio' ? 1 : 0) })),
+  ...items.filter((x) => !isDoctor(x)).map((x) => ({ k: '채용', id: x.id, title: x.inst, sub: titleShort(x), tags: [kindOf(x), x.n ? `${x.n}명` : '', regionShort(x)].filter(Boolean).join(' · '), end: x.end, start: x.start || '', r: arr(x.region).map(rshort), href: jobHas(x) ? `job/${x.id}.html` : origOf(x), ext: jobHas(x) ? 0 : 1, w: (/정규직/.test(kindOf(x)) ? 3 : 0) + (x.n >= 5 ? 1 : 0) + (x.src === 'alio' ? 1 : 0) })),
   ...[...ld('lh').map((x) => ({ ...x, src: 'LH' })), ...ld('applyhome').map((x) => ({ ...x, src: '청약홈', start: x.notice || x.start }))].filter((x) => x.end && /^\d{4}-\d\d-\d\d$/.test(x.end) && dleft(x.end) >= 0).map((x) => ({ k: '청약·임대', id: x.id, title: x.src === 'LH' ? `LH · ${rshort(x.region)}` : `청약홈 · ${rshort(x.region)}`, sub: x.title, tags: [x.type || x.upp || x.kind, x.n ? `${x.n}세대` : ''].filter(Boolean).join(' · '), end: x.end, start: x.start || '', r: [rshort(x.region)], href: x.url, ext: 1, w: 2 })),
   ...ld('ipo').filter((x) => x.end && dleft(x.end) >= 0).map((x) => ({ k: '공모주', id: x.id, title: x.name, sub: `일반 청약 ${md(x.start)} ~ ${md(x.end)}`, tags: [x.price ? `확정 공모가 ${x.price}원` : '', x.lead, x.listing ? `상장 ${x.listing.slice(5).replace('-', '/')}` : ''].filter(Boolean).join(' · ') || '전자공시 청약 달력', end: x.end, start: x.start, r: [], href: x.url, ext: 1, w: 2 })),
 ];
@@ -293,18 +301,18 @@ const qs=new URLSearchParams(location.search);if(qs.get('q'))fq.value=qs.get('q'
 </script>`, { on: 'jobs' }));
 
 // 🏢 기관 정보 글 (11/27 — 하루가 공식 자료로 쓴 기관 소개 · site/orgs/*.md)
-const ORGW = require('./orgs.js')({ fs, path, esc, ROOT: __dirname });
 const orgMore = (inst, up = '../') => (ORGW[inst] ? `<a class="card" href="${up}org/${slug(inst)}.html" style="min-height:0;margin:14px 0;background:var(--accent-soft);border-color:transparent"><span class="org-name" style="white-space:normal">${esc(inst)} 더 알아보기</span><span class="sub">${esc(ORGW[inst].desc || '전형 절차·필기시험·가산점·초임을 정리했어요')}</span><span class="foot"><span class="open">기관 정보</span><span class="go">읽기 →</span></span></a>` : '');
 
 // 공고 한 쪽
 for (const x of items) {
+  if (!jobHas(x)) continue; // 🚫 12/18 우리 글이 없는 공고는 쪽을 안 만듦
   const d = dleft(x.end);
   const b = blog[x.id];
   const e = entryBy[x.inst];
   const others = (orgs[x.inst] || []).filter((y) => y.id !== x.id);
   const eShow = payOk(x) ? e : null;
   const rows = [
-    ['기관', `<a href="../org/${slug(x.inst)}.html" style="text-decoration:underline">${esc(x.inst)}</a>`],
+    ['기관', orgHas(x.inst) ? `<a href="../org/${slug(x.inst)}.html" style="text-decoration:underline">${esc(x.inst)}</a>` : esc(x.inst)],
     ['고용 형태', esc(kindOf(x))],
     [x.src === 'gojobs' ? '기관 구분' : '신입·경력', esc(x.se || '')],
     ['뽑는 인원', x.n ? `${x.n}명` : ''],
@@ -331,7 +339,7 @@ for (const x of items) {
 <h1>${esc(titleShort(x))}</h1><p class="lead">${esc(x.inst)}${kindOf(x) ? ' · ' + esc(kindOf(x)) : ''}${x.n ? ` ${x.n}명` : ''} · ${md(x.end)} 마감</p>
 ${NOTES[x.id] ? `<div class="keynote"><b>핵심 3줄</b>${NOTES[x.id].lines.map(([k, v]) => `<div><span>${esc(k)}</span>${esc(v)}</div>`).join('')}</div>` : ''}
 <table>${rows.filter(([, v]) => v).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
-<div class="btns"><a class="btn p" id="go-orig" href="${origOf(x)}" data-m="${mobileUrl(x.id) || origOf(x)}" rel="nofollow noreferrer" target="_blank">${SRC_NAME[x.src]}에서 원문 공고 보기</a>${x.url && x.src === 'alio' ? `<a class="btn" href="${esc(x.url)}" rel="nofollow noreferrer" target="_blank">기관 채용 사이트</a>` : ''}<button class="btn star" data-id="${x.id}" data-t="${esc(titleShort(x))}" data-o="${esc(x.inst)}" data-end="${x.end}" type="button">☆ 찜하기</button><a class="btn" download="${x.id}-마감.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//mong//jobs//KO','BEGIN:VEVENT',`UID:${x.id}@mongnote.com`,`DTSTART;VALUE=DATE:${x.end.replace(/-/g, '')}`,`SUMMARY:[마감] ${x.inst} ${titleShort(x).slice(0, 40)}`,`URL:${SITE_URL}/job/${x.id}.html`,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:내일 마감','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'))}">달력에 마감일 넣기</a></div>
+<div class="btns"><a class="btn p" id="go-orig" href="${origOf(x)}" data-m="${mobileUrl(x.id) || origOf(x)}" rel="nofollow noreferrer" target="_blank">${SRC_NAME[x.src]}에서 원문 공고 보기</a>${x.src === 'alio' && /^(https?:\/\/|www\.)[^\s]+\.[a-z]/i.test(x.url || '') ? `<a class="btn" href="${esc(/^www\./i.test(x.url) ? 'https://' + x.url : x.url)}" rel="nofollow noreferrer" target="_blank">기관 채용 사이트</a>` : ''}<button class="btn star" data-id="${x.id}" data-t="${esc(titleShort(x))}" data-o="${esc(x.inst)}" data-end="${x.end}" type="button">☆ 찜하기</button><a class="btn" download="${x.id}-마감.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//mong//jobs//KO','BEGIN:VEVENT',`UID:${x.id}@mongnote.com`,`DTSTART;VALUE=DATE:${x.end.replace(/-/g, '')}`,`SUMMARY:[마감] ${x.inst} ${titleShort(x).slice(0, 40)}`,`URL:${SITE_URL}/job/${x.id}.html`,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:내일 마감','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'))}">달력에 마감일 넣기</a></div>
 ${x.src === 'w24' ? '<p class="note">정보출처 고용24 · 본 자료는 고용노동부 고용24(www.work24.go.kr)에서 제공된 정보이며, 무단복제 및 배포를 금지합니다.</p>' : ''}
 <div class="floatgo"><a class="btn p" id="go-float" href="${origOf(x)}" rel="nofollow noreferrer" target="_blank">원문 공고 보기 · ${ddTxt(d)}</a></div>
 <script>if(/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){for(const a of [document.getElementById('go-orig'),document.getElementById('go-float')])a.href=document.getElementById('go-orig').dataset.m;}</script>
@@ -346,11 +354,12 @@ ${nearMore(x.inst)}`, { depth: 1, noindex: !((b && b.url) || NOTES[x.id]), desc:
 // 🗄 마감된 공고 쪽 (60일)
 {
   const now = new Set(items.map((x) => String(x.id)));
-  for (const x of items) archive[x.id] = { inst: x.inst, title: titleShort(x), end: x.end, src: x.src, url: x.src === 'alio' ? pcUrl(x.id) : x.url || '' };
+  for (const x of items) archive[x.id] = { ours: jobHas(x) ? 1 : 0, inst: x.inst, title: titleShort(x), end: x.end, src: x.src, url: x.src === 'alio' ? pcUrl(x.id) : x.url || '' };
   let kept = 0;
   for (const [id, a] of Object.entries(archive)) {
     if (now.has(id)) continue;
     if (!a.end || dleft(a.end) < -60) { delete archive[id]; continue; }
+    if (!a.ours) continue; // 🚫 12/18 마감 공고 쪽도 우리 글이 있던 것만
     const same = (orgs[a.inst] || []).slice(0, 6);
     fs.writeFileSync(path.join(OUT, 'job', id + '.html'), page(`${a.inst} 채용 (마감)`, `
 <div class="crumb"><a href="../index.html">처음</a> › <a href="../jobs.html">전체 공고</a> › ${esc(a.inst)}</div>
@@ -369,6 +378,7 @@ ${nearMore(a.inst)}
 const payRank = Object.entries(entryBy).filter(([k, v]) => v && v.total && (orgs[k] || []).length).sort((p, q) => q[1].total - p[1].total);
 const rankOf = (inst) => { const i = payRank.findIndex(([k]) => k === inst); return i < 0 ? null : i + 1; };
 for (const inst of new Set([...Object.keys(orgs), ...Object.keys(ORGW)])) {
+  if (!orgHas(inst)) continue; // 🚫 12/18 소개 글·MONG 글이 없는 기관은 쪽을 안 만듦
   const list = orgs[inst] || [];
   const w = ORGW[inst];
   const e = entryBy[inst];
@@ -391,7 +401,7 @@ ${w && w.sources.length ? `<h2>출처</h2><div class="box" style="white-space:no
 fs.writeFileSync(path.join(OUT, 'pay-rank.html'), page('공공기관 신입 초임 순위', `<h1>공공기관 신입 초임 순위</h1><p class="lead">공공기관 ${payRank.length}곳 신입 초임 · 알리오 공시 ${esc((payRank[0] || [, {}])[1].year || '')} 기준</p>
 <div class="box" style="white-space:normal;margin:12px 0"><b>초임 숫자 읽는 법</b><div>· 알리오 경영공시의 "신입사원 초임"이에요. 대학 졸업·사무직·군 미필·경력 없는 사람이 가장 낮은 직급으로 들어갈 때 1년 동안 받는 돈(세금 떼기 전)이에요.</div><div>· 기본급에 각종 수당과 성과급이 들어 있어요. 성과급은 기관 평가에 따라 해마다 달라져요.</div><div>· 기술직·연구직·의료직처럼 직무가 다르거나 경력이 있으면 실제 급여는 달라요. 지원할 공고의 보수 칸을 꼭 함께 보세요.</div><div>· 한 달에 실제로 얼마 받는지는 <a href="calc.html" style="text-decoration:underline">계산기</a>로 대략 볼 수 있어요.</div></div>
 <div class="filters"><input id="pq" placeholder="기관 찾기" style="flex:1 1 220px"></div>
-<table id="pt" class="rank"><tr><th>순위</th><th>기관</th><th>신입 초임</th><th class="now">지금 공고</th></tr>${payRank.map(([k, v], i) => `<tr data-q="${esc(k.toLowerCase())}"><td>${payRank.findIndex(([, w]) => w.total === v.total) + 1}</td><td><a href="org/${slug(k)}.html" style="text-decoration:underline">${esc(k)}</a> </td><td style="white-space:nowrap"><b>약 ${man(v.total)}</b></td><td class="now">${(orgs[k] || []).length ? `${orgs[k].length}건` : '-'}</td></tr>`).join('')}</table>
+<table id="pt" class="rank"><tr><th>순위</th><th>기관</th><th>신입 초임</th><th class="now">지금 공고</th></tr>${payRank.map(([k, v], i) => `<tr data-q="${esc(k.toLowerCase())}"><td>${payRank.findIndex(([, w]) => w.total === v.total) + 1}</td><td>${orgHas(k) ? `<a href="org/${slug(k)}.html" style="text-decoration:underline">${esc(k)}</a>` : esc(k)} </td><td style="white-space:nowrap"><b>약 ${man(v.total)}</b></td><td class="now">${(orgs[k] || []).length ? `${orgs[k].length}건` : '-'}</td></tr>`).join('')}</table>
 <p class="note">초임은 공시 기준이라 실제 급여와 다를 수 있어요. 지원 전 공고문의 보수를 꼭 확인하세요.</p>
 <script>pq.oninput=()=>{const q=pq.value.trim().toLowerCase();for(const r of pt.querySelectorAll('tr[data-q]'))r.hidden=q&&!r.dataset.q.includes(q)}</script>`, { on: 'orgs', desc: `공공기관 ${payRank.length}곳 신입 초임 순위 — 알리오 경영공시 기준` }));
 
@@ -400,7 +410,7 @@ fs.writeFileSync(path.join(OUT, 'pay-rank.html'), page('공공기관 신입 초�
   const W = Object.keys(ORGW).sort((a, b) => (orgs[b] || []).length - (orgs[a] || []).length);
   const all = Object.keys(orgs).sort((a, b) => orgs[b].length - orgs[a].length || a.localeCompare(b, 'ko'));
   const wCard = (k) => `<a class="card" data-q="${esc(k.toLowerCase())}" href="org/${slug(k)}.html" style="min-height:0"><span class="org-name" style="white-space:normal">${esc(k)}</span><span class="sub">${esc(ORGW[k].desc || '')}</span><span class="foot"><span class="open">공고 ${(orgs[k] || []).length}건${entryBy[k] ? ' · 초임 ' + man(entryBy[k].total) : ''}</span></span></a>`;
-  const row = (k) => `<tr data-q="${esc(k.toLowerCase())}"><td><a href="org/${slug(k)}.html" style="text-decoration:underline">${esc(k)}</a>${ORGW[k] ? ' <span class="note">소개 글</span>' : ''}</td><td>${orgs[k].length}건</td><td>${entryBy[k] ? '약 ' + man(entryBy[k].total) : '-'}</td></tr>`;
+  const row = (k) => `<tr data-q="${esc(k.toLowerCase())}"><td>${orgHas(k) ? `<a href="org/${slug(k)}.html" style="text-decoration:underline">${esc(k)}</a>` : `<a href="jobs.html?q=${encodeURIComponent(k)}" style="text-decoration:underline">${esc(k)}</a>`}${ORGW[k] ? ' <span class="note">소개 글</span>' : ''}</td><td>${orgs[k].length}건</td><td>${entryBy[k] ? '약 ' + man(entryBy[k].total) : '-'}</td></tr>`;
   // 11/27 사장님: 소개 글이 늘면 전체 목록이 밑으로 밀림 → 찾기 칸 하나 + 탭 둘
   fs.writeFileSync(path.join(OUT, 'orgs.html'), page('기관 정보 — 공공기관 채용 전형·필기·초임', `<h1>기관 정보</h1><p class="lead">기관마다 전형·필기·초임을 정리했어요.</p>
 <div class="filters" style="align-items:center"><input id="oq" placeholder="기관 찾기" style="flex:1 1 220px"><a class="btn" href="pay-rank.html" style="margin:0">신입 초임 순위</a></div>
@@ -480,4 +490,4 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 console.log(`  검색에 보일 쪽 ${indexable.length} (sitemap) · 주소 ${BASE}`);
 
-console.log(`✔ ${OUT} — 공고 ${items.length}쪽 · 기관 ${Object.keys(orgs).length}쪽 · 7일 안 마감 ${week.length} · 정규직 신입 ${pf.length} · MONG 글 이어진 공고 ${items.filter((x) => blog[x.id] && blog[x.id].url).length}`);
+console.log(`✔ ${OUT} — 받은 공고 ${items.length} · 공고 쪽 ${items.filter(jobHas).length} · 기관 쪽 ${new Set([...Object.keys(orgs), ...Object.keys(ORGW)].filter(orgHas)).size} · 7일 안 마감 ${week.length} · 정규직 신입 ${pf.length} · MONG 글 이어진 공고 ${items.filter((x) => blog[x.id] && blog[x.id].url).length}`);

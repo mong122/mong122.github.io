@@ -8,7 +8,7 @@ module.exports = function benefits({ fs, path, OUT, DATA, page, esc, today, BUIL
   // 지원 방식 정리 (11/27 — '현금||현금(감면)' 같은 원래 글자가 고르기 칸에 그대로 나오던 것)
   const tyOf = (t) => { t = String(t || ''); return /융자/.test(t) ? '융자' : /감면/.test(t) ? '감면' : /보험/.test(t) ? '보험' : /^현금/.test(t) ? '현금' : /이용권/.test(t) ? '이용권' : /현물/.test(t) ? '현물' : /서비스|의료|일자리|교육/.test(t) ? '서비스' : '기타'; };
   const top = all.slice(0, 3000).map((x) => ({ ...x, type: tyOf(x.type) }));
-  const PAGES = 600;
+  const PAGES = 0; // 🚫 12/18 애드센스 거절 → 정부24 내용을 옮긴 쪽 600개 뺌 (목록에서 정부24로 바로 감)
   const users = (u) => String(u || '').split('||').filter((x) => x !== '법인/시설/단체');
   const fields = [...new Set(top.map((x) => x.field).filter(Boolean))];
   const types = ['현금', '융자', '감면', '서비스', '현물', '이용권', '보험', '기타'].filter((t) => top.some((x) => x.type === t));
