@@ -1383,7 +1383,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3455,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0152&reportFormRootNo=2060",
-  "at": 1797236817804
+  "at": 1797888984253
  },
  "한국문화관광연구원": {
   "year": "2025년 결산",
@@ -1984,7 +1984,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4842,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0168&reportFormRootNo=2060",
-  "at": 1797121184234
+  "at": 1797888963443
  },
  "축산물품질평가원": {
   "year": "2025년 결산",
@@ -2210,7 +2210,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3911,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0368&reportFormRootNo=2060",
-  "at": 1797236797107
+  "at": 1797888972899
  },
  "한국가스공사": {
   "year": "2025년 결산",
@@ -2223,7 +2223,7 @@
   "budgetYear": "2026년 예산",
   "budget": 5263,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0147&reportFormRootNo=2060",
-  "at": 1797236800066
+  "at": 1797888975231
  },
  "한국관광공사": {
   "year": "2025년 결산",
@@ -2235,7 +2235,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3890,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0165&reportFormRootNo=2060",
-  "at": 1797236803131
+  "at": 1797888977156
  },
  "선박해양플랜트연구소": {
   "year": "2025년 결산",
@@ -2248,7 +2248,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4366,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0905&reportFormRootNo=2060",
-  "at": 1797236806206
+  "at": 1797888978955
  },
  "국립대구과학관": {
   "year": "2025년 결산",
@@ -2262,7 +2262,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4512,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0924&reportFormRootNo=2060",
-  "at": 1797236808947
+  "at": 1797888980994
  },
  "한국조폐공사": {
   "year": "2025년 결산",
@@ -2277,7 +2277,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4198,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0257&reportFormRootNo=2060",
-  "at": 1797236811867
+  "at": 1797888971041
  },
  "재단법인 한국장기조직기증원": {
   "year": "2025년 결산",
@@ -2289,7 +2289,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3255,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1103&reportFormRootNo=2060",
-  "at": 1797236814773
+  "at": 1797888982764
  },
  "한국임업진흥원": {
   "year": "2025년 결산",
@@ -2454,5 +2454,34 @@
   "budget": 3393,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0335&reportFormRootNo=2060",
   "at": 1797590519635
+ },
+ "게임물관리위원회": {
+  "year": "2025년 결산",
+  "total": 2972,
+  "parts": [
+   "기본급 2,348만",
+   "고정수당 326만",
+   "실적수당 188만",
+   "급여성 복리후생비 110만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 2972,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0402&reportFormRootNo=2060",
+  "at": 1797888965354
+ },
+ "한국저작권보호원": {
+  "year": "2025년 결산",
+  "total": 3761,
+  "parts": [
+   "기본급 2,777만",
+   "고정수당 308만",
+   "실적수당 343만",
+   "급여성 복리후생비 100만",
+   "성과상여금 233만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3545,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1049&reportFormRootNo=2060",
+  "at": 1797888968429
  }
 }
