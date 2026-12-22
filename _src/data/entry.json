@@ -938,7 +938,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4659,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0879&reportFormRootNo=2060",
-  "at": 1797294106715
+  "at": 1797975381426
  },
  "한국환경공단": {
   "year": "2025년 결산",
@@ -1017,7 +1017,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4207,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0297&reportFormRootNo=2060",
-  "at": 1795704188927
+  "at": 1797975368406
  },
  "한국동서발전(주)": {
   "year": "2025년 결산",
@@ -1055,7 +1055,7 @@
   "budgetYear": "2026년 예산",
   "budget": 5094,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0151&reportFormRootNo=2060",
-  "at": 1797294103962
+  "at": 1797975374534
  },
  "한국청소년활동진흥원": {
   "year": "2025년 결산",
@@ -1096,7 +1096,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4172,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0276&reportFormRootNo=2060",
-  "at": 1795704199597
+  "at": 1797975372893
  },
  "창업진흥원": {
   "year": "2025년 결산",
@@ -1125,7 +1125,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3903,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0887&reportFormRootNo=2060",
-  "at": 1795704202963
+  "at": 1797975370983
  },
  "해양환경공단": {
   "year": "2025년 결산",
@@ -1168,7 +1168,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3876,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0202&reportFormRootNo=2060",
-  "at": 1797294109553
+  "at": 1797975376733
  },
  "부산항만공사": {
   "year": "2025년 결산",
@@ -1316,7 +1316,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4776,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0032&reportFormRootNo=2060",
-  "at": 1795704228727
+  "at": 1797975365595
  },
  "식품안전정보원": {
   "year": "2025년 결산",
@@ -2302,7 +2302,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3277,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0857&reportFormRootNo=2060",
-  "at": 1797294100077
+  "at": 1797975378952
  },
  "예술의전당": {
   "year": "2025년 결산",
@@ -2510,5 +2510,31 @@
   "budget": 4301,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0224&reportFormRootNo=2060",
   "at": 1797898791445
+ },
+ "한국남동발전(주)": {
+  "year": "2025년 결산",
+  "total": 4488,
+  "parts": [
+   "기본급 3,127만",
+   "고정수당 1,283만",
+   "실적수당 78만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4624,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0042&reportFormRootNo=2060",
+  "at": 1797975361864
+ },
+ "주택도시보증공사": {
+  "year": "2025년 결산",
+  "total": 4772,
+  "parts": [
+   "기본급 4,499만",
+   "고정수당 258만",
+   "급여성 복리후생비 15만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 5062,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0061&reportFormRootNo=2060",
+  "at": 1797975363742
  }
 }
