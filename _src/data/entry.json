@@ -337,7 +337,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4217,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0028&reportFormRootNo=2060",
-  "at": 1796340731937
+  "at": 1798024287832
  },
  "서울올림픽기념국민체육진흥공단": {
   "year": "2025년 결산",
@@ -685,7 +685,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4128,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0867&reportFormRootNo=2060",
-  "at": 1797389842861
+  "at": 1798024305000
  },
  "대한법률구조공단": {
   "year": "2025년 결산",
@@ -1302,7 +1302,7 @@
   "budgetYear": "2026년 예산",
   "budget": 5156,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0082&reportFormRootNo=2060",
-  "at": 1797389840908
+  "at": 1798024290450
  },
  "국토연구원": {
   "year": "2025년 결산",
@@ -1622,7 +1622,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4131,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0005&reportFormRootNo=2060",
-  "at": 1797389849973
+  "at": 1798024294717
  },
  "한국의약품안전관리원": {
   "year": "2025년 결산",
@@ -1753,7 +1753,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4336,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0181&reportFormRootNo=2060",
-  "at": 1797389848429
+  "at": 1798024297183
  },
  "한국노인인력개발원": {
   "year": "2025년 결산",
@@ -2069,7 +2069,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3810,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0198&reportFormRootNo=2060",
-  "at": 1797389846514
+  "at": 1798024309224
  },
  "정보통신산업진흥원": {
   "year": "2025년 결산",
@@ -2082,12 +2082,12 @@
   "budgetYear": "2026년 예산",
   "budget": 4091,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0394&reportFormRootNo=2060",
-  "at": 1797389851668
+  "at": 1798024311231
  },
  "대한석탄공사": {
   "none": true,
   "why": "공시 표 없음",
-  "at": 1797389855385
+  "at": 1798024301966
  },
  "한국무역보험공사": {
   "year": "2025년 결산",
@@ -2100,7 +2100,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4717,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0222&reportFormRootNo=2060",
-  "at": 1797389859253
+  "at": 1798024314029
  },
  "영상물등급위원회": {
   "year": "2025년 결산",
@@ -2315,7 +2315,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4593,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0102&reportFormRootNo=2060",
-  "at": 1797389844503
+  "at": 1798024306724
  },
  "한국해양수산개발원": {
   "year": "2025년 결산",
@@ -2549,5 +2549,32 @@
   "budget": 4862,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0043&reportFormRootNo=2060",
   "at": 1797985208614
+ },
+ "한국원자력통제기술원": {
+  "year": "2025년 결산",
+  "total": 5197,
+  "parts": [
+   "기본급 4,722만",
+   "고정수당 240만",
+   "급여성 복리후생비 235만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 5362,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0020&reportFormRootNo=2060",
+  "at": 1798024284855
+ },
+ "한국등산·트레킹지원센터": {
+  "year": "2025년 결산",
+  "total": 3342,
+  "parts": [
+   "기본급 2,993만",
+   "고정수당 24만",
+   "실적수당 275만",
+   "급여성 복리후생비 50만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 2967,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0844&reportFormRootNo=2060",
+  "at": 1798024292201
  }
 }
