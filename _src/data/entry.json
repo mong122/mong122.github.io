@@ -350,7 +350,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4690,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0029&reportFormRootNo=2060",
-  "at": 1796948517865
+  "at": 1798493727812
  },
  "충북대학교병원": {
   "year": "2025년 결산",
@@ -522,7 +522,7 @@
   "budgetYear": "2026년 예산",
   "budget": 5022,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1402&reportFormRootNo=2060",
-  "at": 1796340750731
+  "at": 1798493731519
  },
  "한국농업기술진흥원": {
   "year": "2025년 결산",
@@ -1289,7 +1289,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3504,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0278&reportFormRootNo=2060",
-  "at": 1795704224120
+  "at": 1798493736149
  },
  "한국서부발전(주)": {
   "year": "2025년 결산",
@@ -2617,5 +2617,47 @@
   "budget": 4348,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0258&reportFormRootNo=2060",
   "at": 1798148285843
+ },
+ "한국고용노동교육원": {
+  "year": "2025년 결산",
+  "total": 4010,
+  "parts": [
+   "기본급 2,268만",
+   "고정수당 753만",
+   "실적수당 366만",
+   "급여성 복리후생비 75만",
+   "성과상여금 548만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4146,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1319&reportFormRootNo=2060",
+  "at": 1798493729699
+ },
+ "한국사학진흥재단": {
+  "year": "2025년 결산",
+  "total": 3726,
+  "parts": [
+   "기본급 3,184만",
+   "고정수당 140만",
+   "급여성 복리후생비 58만",
+   "성과상여금 345만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3769,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0205&reportFormRootNo=2060",
+  "at": 1798493733463
+ },
+ "한국투자공사": {
+  "year": "2025년 결산",
+  "total": 5303,
+  "parts": [
+   "기본급 4,153만",
+   "실적수당 11만",
+   "성과상여금 1,139만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 5462,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0284&reportFormRootNo=2060",
+  "at": 1798493738006
  }
 }
