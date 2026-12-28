@@ -154,9 +154,9 @@ details.orig{margin:26px 0 0}details.orig summary{cursor:pointer;font-size:19px;
 article.guide{font-size:16.5px;line-height:1.8}article.guide h2{margin-top:30px}article.guide h3{font-size:17px;margin:20px 0 6px}article.guide p{margin:10px 0}.glist{padding-left:22px;margin:8px 0}.glist li{margin:4px 0}
 .note{font-size:13px;color:var(--sub);margin-top:10px}
 .ad{border:1px dashed #c8ced8;border-radius:12px;color:#9aa3b1;font-size:13px;text-align:center;padding:22px;margin:22px 0;background:#fbfbfc}
-footer{margin:50px 0 30px;font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:18px}
+footer.site{margin:60px 0 0;padding:26px 0 34px;background:#f0eee8;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--sub)}footer.site p{margin:3px 0}.flinks{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:14px;font-size:14px;color:var(--navy)}footer.site .fname{font-weight:700;color:var(--navy);font-size:14px}footer.site .copy{margin-top:12px}
+@media(max-width:600px){body{padding-bottom:0}footer.site{padding-bottom:96px}}.legal{max-width:760px;font-size:15px;line-height:1.8}.legal h2{font-size:17px;margin:30px 0 8px}.legal p{margin:8px 0}.legal ul{margin:8px 0;padding-left:20px}.legal li{margin:4px 0}.legal a{text-decoration:underline}.legal .date{margin-top:14px;color:var(--sub)}
 .crumb{font-size:13px;color:var(--sub);margin-top:20px}.crumb a{text-decoration:underline}
-.blogline{margin-bottom:8px}.blogline a{color:var(--accent);text-decoration:underline}
 @media(max-width:600px){.hero h1{font-size:24px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #d9d5cc}h1{font-size:22px}header.top .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 18px}nav a{font-size:14px;padding:5px 10px}th{width:34%}.hero{padding:22px 18px}.stat{min-width:0;flex:1 1 40%}}
 .board{background:var(--navy);color:#fff;border-radius:0 0 18px 18px;padding:18px 18px 16px;margin:0 -18px}.board .bd{font-size:13px;opacity:.8}.board .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}.board .big b{font-size:44px;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}.board .big span{font-size:17px;font-weight:700}.board .sm{font-size:13.5px;opacity:.85;margin-top:2px}
 .bchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px 0 4px}.bchips button{flex:none;font:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}.bchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -176,7 +176,7 @@ const page = (title, body, { depth = 0, on = '', desc = '', noindex = false } = 
 <header class="top"><div class="wrap"><a class="logo" href="${up}index.html">mong<b>note</b></a>
 <nav><a href="${up}index.html" class="${on === 'home' ? 'on' : ''}">오늘 마감</a><a href="${up}jobs.html" class="${on === 'jobs' ? 'on' : ''}">전체 공고</a><a href="${up}benefits.html" class="${on === 'benefits' ? 'on' : ''}">지원금 찾기</a><a href="${up}lh.html" class="${on === 'lh' ? 'on' : ''}">청약·임대</a>${fs.existsSync(path.join(DATA, 'pool-rates.json')) ? `<a href="${up}rates.html" class="${on === 'rates' ? 'on' : ''}">예적금 금리</a>` : ''}<a href="${up}guides.html" class="${on === 'guides' ? 'on' : ''}">제도 안내</a><a href="${up}orgs.html" class="${on === 'orgs' ? 'on' : ''}">기관 정보</a><a href="${up}calc.html" class="${on === 'calc' ? 'on' : ''}">계산기</a><a href="${up}saved.html" class="${on === 'saved' ? 'on' : ''}">찜한 공고 <b id="savedCnt"></b></a></nav></div></header>${STRIP(up)}
 <main class="wrap">${body}</main><script src="${up}site.js?v=${BUILD}"></script>
-<footer class="wrap"><div class="blogline">매일 새 공고 소식은 <a href="https://blog.naver.com/eleode123" rel="noopener" target="_blank">MONG 생활노트 블로그</a>에서도 받아 볼 수 있습니다.</div>공공 자료를 모아 정리했습니다. 지원·신청 전 원문을 확인해 주세요. · <a href="${up}about.html" style="text-decoration:underline">소개</a> · <a href="${up}privacy.html" style="text-decoration:underline">개인정보처리방침</a> · ${today} 기준</footer></body></html>`;
+<footer class="site"><div class="wrap"><div class="flinks"><a href="${up}about.html">서비스 소개</a><a href="${up}terms.html">이용약관</a><a href="${up}privacy.html"><b>개인정보처리방침</b></a><a href="https://blog.naver.com/eleode123" rel="noopener" target="_blank">공식 블로그</a></div><p class="fname">${SITE}</p><p>문의 : <a href="mailto:eleode122@gmail.com">eleode122@gmail.com</a></p><p>본 사이트는 공공기관이 공개한 자료를 정리하여 제공하며, 정부 또는 공공기관이 운영하는 사이트가 아닙니다. 지원·신청 전 해당 기관의 원문을 확인하시기 바랍니다.</p><p>최종 업데이트 ${today}</p><p class="copy">© ${today.slice(0, 4)} ${SITE}. All rights reserved.</p></div></footer></body></html>`;
 };
 const regionShort = (x) => { const r = arr(x.region); return r.length > 1 ? `${r[0]} 외 ${r.length - 1}곳` : r[0] || (x.src === 'w24' ? '' : '지역 미정'); };
 const titleShort = (x) => { let t = titleClean(x.title).replace(/^㈜\s*/, '').replace(/^\(주\)\s*/, ''); for (const k of [x.inst, x.inst.replace(/\(주\)|\(재\)/g, '').trim()]) if (k && t.startsWith(k)) { t = t.slice(k.length).replace(/^(\s|\(주\))+/, ''); break; } return t || titleClean(x.title); };
@@ -427,15 +427,8 @@ oq.oninput=go;})();</script>`, { on: 'orgs', desc: '공공기관 채용 전형·
 
 fs.writeFileSync(path.join(OUT, 'saved.html'), page('찜한 공고', `<h1>찜한 공고</h1><p class="lead">이 기기에만 저장돼요.</p><div id="savedList"></div>`, { on: 'saved', noindex: true }));
 
-// 개인정보처리방침 (11/26 하루 조사: 애드센스는 쿠키 안내 세 가지가 꼭 — support.google.com/adsense/answer/1348695)
-fs.writeFileSync(path.join(OUT, 'privacy.html'), page('개인정보처리방침', `<h1>개인정보처리방침</h1><div class="box" style="white-space:normal">
-<p>이 사이트는 회원 가입이 없고, 이름·연락처 같은 개인정보를 받지 않아요.</p>
-<p><b>광고와 쿠키</b></p>
-<p>· Google 을 포함한 제3자 광고 업체는 쿠키를 써서 이용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여 줄 수 있어요.</p>
-<p>· Google 은 광고 쿠키를 써서 Google 과 파트너가 이 사이트와 인터넷의 다른 사이트 방문 기록을 바탕으로 광고를 게재할 수 있어요.</p>
-<p>· 맞춤 광고는 <a href="https://adssettings.google.com" style="text-decoration:underline">Google 광고 설정</a>에서 끌 수 있어요.</p>
-<p><b>방문 통계</b> — 사이트를 고치기 위해 방문 수·많이 본 쪽 같은 통계를 모을 수 있어요 (누구인지 알 수 있는 정보는 모으지 않아요).</p>
-</div>`));
+// 소개 · 이용약관 · 개인정보처리방침 (12/28 따로 뺌)
+require('./legal.js')({ fs, path, OUT, page, SITE });
 
 // 🧮 실수령 계산기 (11/27) — 화면 = site/assets/calc-body.html · 계산 = site/assets/calc.js · 소득세 표 = site/data/tax.json (국세청 간이세액표, 없으면 소득세는 "준비 중" — 지어내지 않음)
 const TAX_F = path.join(DATA, 'tax.json');
@@ -455,17 +448,6 @@ require('./lh.js')({ fs, path, OUT, DATA, page, esc, dleft, md });
 // 🎁 지원금 허브
 require('./benefits.js')({ fs, path, OUT, DATA, page, esc, today, BUILD });
 
-// 소개 (11/27 — 하루 조사: 운영자 배경·출처를 밝히는 쪽 = 신뢰 신호)
-fs.writeFileSync(path.join(OUT, 'about.html'), page('소개', `<h1>${SITE} 소개</h1><div class="box" style="white-space:normal">
-<p>${SITE}는 공공기관 채용과 정부 지원 정보를 한곳에서 볼 수 있도록 정리한 사이트입니다.</p>
-<p><b>제공 정보</b></p>
-<ul style="margin:0 0 12px;padding-left:20px"><li>채용 공고 (공공기관 · 공무원 · 공무직 · 지방 공기업 · 대기업)</li><li>정부 지원금</li><li>LH 임대·분양 공고</li><li>지원금·제도 안내</li><li>기관별 채용 정보</li><li>연봉 실수령액 계산기</li></ul>
-<p><b>정보 출처</b></p>
-<p>잡알리오, 알리오, 나라일터, 고용24, 정부24, LH, 금융감독원, 국세청</p>
-<p><b>유의 사항</b></p>
-<p>공고와 지원 내용은 바뀔 수 있습니다. 지원·신청 전 원문을 꼭 확인해 주세요.</p>
-<p><b>문의</b></p>
-<p><a href="mailto:eleode122@gmail.com" style="text-decoration:underline">eleode122@gmail.com</a></p></div>`, { desc: `공공기관 채용과 정부 지원 정보를 한곳에서 볼 수 있도록 정리한 ${SITE} 소개` }));
 require('./calcs.js')({ fs, path, OUT, page }); // 🧮 퇴직금·실업급여·청약 가점 (11/28)
 require('./tools-page.js')({ fs, path, OUT, page, esc }); // 🎁 블로그 도우미 무료판 받기·설명서 /free/ + Fanout Editor 소개 /fanout/ (12/5)
 // 🔗 12/23 없는 공고 쪽(/job/…)으로 오면 채용 목록으로 — 블로그 글에 든 옛 공고 주소가 마감·12/18 줄이기 뒤 안 열리던 것 (사장님 "고쳐 줘")
