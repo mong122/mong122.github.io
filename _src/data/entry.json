@@ -1636,7 +1636,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4049,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0862&reportFormRootNo=2060",
-  "at": 1797294112068
+  "at": 1798503598201
  },
  "대외경제정책연구원": {
   "year": "2025년 결산",
@@ -2495,7 +2495,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3014,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0374&reportFormRootNo=2060",
-  "at": 1797898788864
+  "at": 1798503609302
  },
  "한국승강기안전공단": {
   "year": "2025년 결산",
@@ -2509,7 +2509,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4301,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0224&reportFormRootNo=2060",
-  "at": 1797898791445
+  "at": 1798503612987
  },
  "한국남동발전(주)": {
   "year": "2025년 결산",
@@ -2659,5 +2659,31 @@
   "budget": 5462,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0284&reportFormRootNo=2060",
   "at": 1798493738006
+ },
+ "정보통신기획평가원": {
+  "year": "2025년 결산",
+  "total": 4583,
+  "parts": [
+   "기본급 4,483만",
+   "급여성 복리후생비 100만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4740,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0908&reportFormRootNo=2060",
+  "at": 1798503601256
+ },
+ "한국도로교통공단": {
+  "year": "2025년 결산",
+  "total": 3262,
+  "parts": [
+   "기본급 2,079만",
+   "고정수당 1,017만",
+   "실적수당 68만",
+   "성과상여금 99만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3361,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0064&reportFormRootNo=2060",
+  "at": 1798503605429
  }
 }
