@@ -337,7 +337,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4217,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0028&reportFormRootNo=2060",
-  "at": 1798024287832
+  "at": 1798666646439
  },
  "서울올림픽기념국민체육진흥공단": {
   "year": "2025년 결산",
@@ -685,7 +685,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4128,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0867&reportFormRootNo=2060",
-  "at": 1798024305000
+  "at": 1798666659224
  },
  "대한법률구조공단": {
   "year": "2025년 결산",
@@ -1302,7 +1302,7 @@
   "budgetYear": "2026년 예산",
   "budget": 5156,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0082&reportFormRootNo=2060",
-  "at": 1798024290450
+  "at": 1798666653155
  },
  "국토연구원": {
   "year": "2025년 결산",
@@ -1528,7 +1528,7 @@
  "한국기술교육대학교": {
   "none": true,
   "why": "공시 표 없음",
-  "at": 1795704256496
+  "at": 1798666638119
  },
  "강원대학교치과병원": {
   "year": "2025년 결산",
@@ -1753,7 +1753,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4336,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0181&reportFormRootNo=2060",
-  "at": 1798024297183
+  "at": 1798666650088
  },
  "한국노인인력개발원": {
   "year": "2025년 결산",
@@ -2087,7 +2087,7 @@
  "대한석탄공사": {
   "none": true,
   "why": "공시 표 없음",
-  "at": 1798024301966
+  "at": 1798666644161
  },
  "한국무역보험공사": {
   "year": "2025년 결산",
@@ -2548,7 +2548,7 @@
   "budgetYear": "2026년 예산",
   "budget": 4862,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0043&reportFormRootNo=2060",
-  "at": 1797985208614
+  "at": 1798666657324
  },
  "한국원자력통제기술원": {
   "year": "2025년 결산",
@@ -2561,7 +2561,7 @@
   "budgetYear": "2026년 예산",
   "budget": 5362,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0020&reportFormRootNo=2060",
-  "at": 1798024284855
+  "at": 1798666651599
  },
  "한국등산·트레킹지원센터": {
   "year": "2025년 결산",
@@ -2575,7 +2575,7 @@
   "budgetYear": "2026년 예산",
   "budget": 2967,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0844&reportFormRootNo=2060",
-  "at": 1798024292201
+  "at": 1798666655276
  },
  "중소기업기술정보진흥원": {
   "year": "2025년 결산",
@@ -2685,5 +2685,45 @@
   "budget": 3361,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0064&reportFormRootNo=2060",
   "at": 1798503605429
+ },
+ "한국국방연구원": {
+  "year": "2025년 결산",
+  "total": 4630,
+  "parts": [
+   "기본급 3,064만",
+   "고정수당 321만",
+   "실적수당 47만",
+   "급여성 복리후생비 83만",
+   "성과상여금 1,115만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4766,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0171&reportFormRootNo=2060",
+  "at": 1798666634148
+ },
+ "한국농수산식품유통공사": {
+  "year": "2025년 결산",
+  "total": 3902,
+  "parts": [
+   "기본급 3,782만",
+   "급여성 복리후생비 120만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 4034,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0045&reportFormRootNo=2060",
+  "at": 1798666640429
+ },
+ "재단법인 대한건설기계안전관리원": {
+  "year": "2025년 결산",
+  "total": 3308,
+  "parts": [
+   "기본급 2,923만",
+   "고정수당 360만",
+   "급여성 복리후생비 24만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3462,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1108&reportFormRootNo=2060",
+  "at": 1798666648430
  }
 }
