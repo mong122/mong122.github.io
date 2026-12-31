@@ -1233,7 +1233,7 @@
   "budgetYear": "2026년 예산",
   "budget": 3590,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0298&reportFormRootNo=2060",
-  "at": 1797389857343
+  "at": 1798752996825
  },
  "(재)우체국금융개발원": {
   "year": "2025년 결산",
@@ -2725,5 +2725,33 @@
   "budget": 3462,
   "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C1108&reportFormRootNo=2060",
   "at": 1798666648430
+ },
+ "코레일유통(주)": {
+  "year": "2025년 결산",
+  "total": 3403,
+  "parts": [
+   "기본급 2,678만",
+   "고정수당 230만",
+   "실적수당 12만",
+   "성과상여금 482만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 3314,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0272&reportFormRootNo=2060",
+  "at": 1798752994430
+ },
+ "국방기술품질원": {
+  "year": "2025년 결산",
+  "total": 4847,
+  "parts": [
+   "기본급 2,953만",
+   "고정수당 40만",
+   "급여성 복리후생비 138만",
+   "성과상여금 1,717만"
+  ],
+  "budgetYear": "2026년 예산",
+  "budget": 5015,
+  "url": "https://alio.go.kr/item/itemReportTerm.do?apbaId=C0347&reportFormRootNo=2060",
+  "at": 1798752998704
  }
 }
